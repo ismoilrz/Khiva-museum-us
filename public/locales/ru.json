@@ -1,0 +1,16 @@
+{
+  "museum_shop": "Магазин музея Хивы",
+  "buy_ticket": "Купить билет",
+  "menu": {
+    "home": "ГЛАВНАЯ",
+    "about": "О НАС",
+    "about_museum": "О музее",
+    "employees": "Сотрудники",
+    "collection": "КОЛЛЕКЦИЯ МУЗЕЯ",
+    "gallery": "ГАЛЕРЕЯ",
+    "media": "МЕДИА-ЦЕНТР",
+    "news": "Новости",
+    "announcements": "Объявления",
+    "contact": "КОНТАКТЫ"
+  }
+}

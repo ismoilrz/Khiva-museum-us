@@ -1,0 +1,16 @@
+{
+  "museum_shop": "Xiva Muzey Do'koni",
+  "buy_ticket": "Chipta olish",
+  "menu": {
+    "home": "BOSH SAHIFA",
+    "about": "BIZ HAQIMIZDA",
+    "about_museum": "Muzey Haqida",
+    "employees": "Xodimlar",
+    "collection": "MUZEY KOLLEKTSIYASI",
+    "gallery": "GALEREYA",
+    "media": "MEDIA MARKAZI",
+    "news": "Yangiliklar",
+    "announcements": "E'lonlar",
+    "contact": "ALOQA"
+  }
+}

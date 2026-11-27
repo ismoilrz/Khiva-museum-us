@@ -1,0 +1,16 @@
+{
+  "museum_shop": "Khiva Museum Shop",
+  "buy_ticket": "Buy ticket",
+  "menu": {
+    "home": "HOME",
+    "about": "ABOUT US",
+    "about_museum": "About Museum",
+    "employees": "Employees",
+    "collection": "MUSEUM COLLECTION",
+    "gallery": "GALLERY",
+    "media": "MEDIA CENTER",
+    "news": "News",
+    "announcements": "Announcements",
+    "contact": "CONTACT"
+  }
+}
