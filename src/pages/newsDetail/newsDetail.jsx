@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react"
-import { useParams, Link } from "react-router-dom"
+import { useParams } from "react-router-dom"
 import Api from "../../api/api.service"
 import { useTranslation } from "react-i18next"
 import Loading from "../../components/loader/loading"
-import { CalendarDays, Eye, ArrowLeft } from "lucide-react"
+import { CalendarDays, Eye } from "lucide-react"
 import Lightbox from "yet-another-react-lightbox"
 import "yet-another-react-lightbox/styles.css"
 

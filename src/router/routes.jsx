@@ -1,5 +1,6 @@
 import About from "../pages/about/about";
 import Announcements from "../pages/announcements/announcements";
+import AnnouncementsDetail from "../pages/announcementsDetail/announcementsDetail";
 import Collection from "../pages/collection/collection";
 import CollectionDetail from "../pages/collectionDetail/collectionDetail";
 import Contact from "../pages/contact/contact";
@@ -59,5 +60,10 @@ export const routes = [
         id: 10,
         path: "/collection/:slug",
         element: <CollectionDetail />
+    },
+    {
+        id: 11,
+        path: "/announcements/:slug",
+        element: <AnnouncementsDetail />
     }
 ]

@@ -4,6 +4,7 @@ import { ChevronRight } from "lucide-react"
 
 import Lightbox from "yet-another-react-lightbox"
 import "yet-another-react-lightbox/styles.css"
+import { Link } from "react-router-dom"
 
 const layout = [
   "col-span-2 md:col-span-2",              
@@ -54,9 +55,9 @@ const HomeGallery = () => {
           <h2 className="titleFont text-5xl font-semibold text-[#2b4d78] max-md:text-4xl max-sm:text-3xl">
             Foto Galereya
           </h2>
-          <button className="textFont flex items-center gap-2 rounded-full bg-[#d3ad59] px-4 py-2 text-lg text-white max-sm:px-3 max-sm:text-[14px]">
+          <Link to={'/galery'} className="textFont flex items-center gap-2 duration-200 hover:bg-[#2b4d78] rounded-full bg-[#d3ad59] px-4 py-2 text-lg text-white max-sm:px-3 max-sm:text-[14px]">
             Batafsil <ChevronRight size={18} />
-          </button>
+          </Link>
         </div>
 
         <div className="grid auto-rows-[160px] grid-cols-2 gap-4 sm:auto-rows-[200px] md:auto-rows-[240px] md:grid-cols-4">

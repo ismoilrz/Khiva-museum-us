@@ -2,6 +2,7 @@ import { CalendarFold, ChevronRight, Eye } from "lucide-react"
 import { useEffect, useState } from "react"
 import Api from "../../api/api.service"
 import { useTranslation } from "react-i18next"
+import { Link } from "react-router-dom"
 
 const HomeNews = () => {
     const [data, setData] = useState([])
@@ -47,13 +48,13 @@ const HomeNews = () => {
         <div className="container">
             <div className=" pb-8 w-full flex items-center justify-between">
                 <h2 className="text-5xl max-md:text-4xl max-sm:text-3xl titleFont font-semibold text-[#2b4d78]">Yangiliklar</h2>
-                <button className="flex items-center gap-2 bg-[#d3ad59] px-4 py-2 rounded-full text-lg text-white textFont">Batafsil <ChevronRight  size={18} /></button>
+                <Link to={'/news'} className="duration-200 hover:bg-[#2b4d78] flex items-center gap-2 bg-[#d3ad59] px-4 py-2 rounded-full text-lg text-white textFont">Batafsil <ChevronRight  size={18} /></Link>
             </div>
 
             <div className="flex max-lg:flex-col-reverse justify-between gap-10 max-lg:gap-20 mt-3">
                 <div className="flex flex-col gap-8 max-sm:gap-14 w-[120%] max-lg:w-full">
                     {data.slice(0, 2).map((item) => (
-                        <div key={item.id} className="h-[270px] flex gap-4 group cursor-pointer">
+                        <Link to={`/news/${item.slug}`} key={item.id} className="h-[270px] flex gap-4 group cursor-pointer">
                             <div className="h-full max-sm:hidden w-[26%] overflow-hidden rounded-[999px_10px_10px_999px] transition-[border-radius] duration-300 relative group-hover:rounded-[6px]">
                                 <img className="h-full w-full transition-transform duration-300 group-hover:scale-110 object-cover" src={item.images?.[0]?.url} alt="" />
                                 <div className="inset-0 absolute top-0 left-0 transition-colors duration-300 bg-transparent group-hover:bg-[#0003]"></div>
@@ -71,13 +72,13 @@ const HomeNews = () => {
                                     <span className="flex items-center gap-1 font-medium"><Eye size={18} /> {item.views}</span>
                                 </div>
                             </div>
-                        </div>
+                        </Link>
                     ))}
                 </div>
 
                 <div className="w-[90%] max-lg:w-[80%] max-sm:w-full max-lg:mx-auto">
                     {data[3] && (
-                        <div className="group">
+                        <Link to={`/news/${data[3].slug}`} className="group">
                             <div className="overflow-hidden h-[350px] rounded-lg relative">
                                 <img className="w-full h-full object-cover duration-200 group-hover:scale-105" src={data[3].images?.[0].url} alt="" />
                                 <div className="inset-0 absolute top-0 left-0 duration-200 bg-transparent group-hover:bg-[#0003]"></div>
@@ -96,7 +97,7 @@ const HomeNews = () => {
                                         <button className="flex items-center gap-1 text-lg duration-200 border-b-1 group-hover:text-[#d3ad59]">Batafsil <ChevronRight size={18} /></button>
                                     </div>
                                 </div>
-                        </div>
+                        </Link>
                     )}
                 </div>
             </div>

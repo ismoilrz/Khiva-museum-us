@@ -3,6 +3,7 @@ import Api from "../../api/api.service"
 import Loading from "../../components/loader/loading"
 import { useTranslation } from "react-i18next"
 import { ArrowRight, Megaphone } from "lucide-react"
+import { Link } from "react-router-dom"
 
 const months = ["Yan", "Fev", "Mar", "Apr", "May", "Iyn", "Iyl", "Avg", "Sen", "Okt", "Noy", "Dek"]
 
@@ -74,7 +75,8 @@ const Announcements = () => {
           <p className="py-20 text-center text-[#1f3a5c]/60">Hozircha e'lonlar yo'q</p>
         ) : (
           <div className="flex flex-col gap-8">
-            <article className="group grid grid-cols-[1.2fr_1fr] overflow-hidden rounded-2xl border border-[#1f3a5c]/10 bg-white shadow-[0_10px_40px_-15px_rgba(31,58,92,0.35)] max-md:grid-cols-1">
+            <Link to={`/announcements/${featured.slug}`}>
+              <article className="group grid grid-cols-[1.2fr_1fr] overflow-hidden rounded-2xl border border-[#1f3a5c]/10 bg-white shadow-[0_10px_40px_-15px_rgba(31,58,92,0.35)] max-md:grid-cols-1">
               <div className="relative h-[340px] overflow-hidden bg-[#1f3a5c]/5 max-md:h-[240px]">
                 {featured.images?.[0]?.url && (
                   <img
@@ -103,6 +105,7 @@ const Announcements = () => {
                 </button>
               </div>
             </article>
+            </Link>
 
             {rest.length > 0 && (
               <>
@@ -113,7 +116,8 @@ const Announcements = () => {
 
                 <div className="grid grid-cols-2 gap-6 max-lg:grid-cols-1">
                   {rest.map((item) => (
-                    <article
+                    <Link to={`/announcements/${item.slug}`}>
+                      <article
                       key={item.id || item._id}
                       className="group relative grid grid-cols-[220px_1fr] overflow-hidden rounded-xl border border-[#1f3a5c]/10 bg-white shadow-[0_4px_20px_-10px_rgba(31,58,92,0.3)] duration-300 hover:shadow-[0_15px_35px_-12px_rgba(31,58,92,0.4)] max-sm:grid-cols-1"
                     >
@@ -150,6 +154,7 @@ const Announcements = () => {
                         </button>
                       </div>
                     </article>
+                    </Link>
                   ))}
                 </div>
               </>

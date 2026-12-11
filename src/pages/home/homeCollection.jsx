@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next"
 
 // import pat from "../../assets/homecollection.jpg"
 import { ChevronRight } from "lucide-react"
+import { Link } from "react-router-dom"
 
 const HomeCollection = () => {
     const [ data, setData ] = useState([])
@@ -51,7 +52,7 @@ const HomeCollection = () => {
             </div>
             <div className="grid gap-5 grid-cols-3 max-lg:grid-cols-2 max-sm:grid-cols-1 mt-10">
                 {items[0] && (
-                    <div className="bg-white h-[580px] pb-7 shadow-[2px_2px_10px_#0004] rounded-xl p-4">
+                    <Link to={`/collection/${items[0].slug}`} className="bg-white h-[580px] pb-7 shadow-[2px_2px_10px_#0004] rounded-xl p-4">
                         <img className="w-full h-1/2 rounded-lg" src={items[0].images?.[0]?.url} alt="Pick" />
                         <div className="h-1/2 flex flex-col justify-between">
                             <div>
@@ -64,10 +65,10 @@ const HomeCollection = () => {
                                     <button className="flex gap-2 items-center rounded-full px-4 py-1.5 mt-3 border-2 border-[#d3ad59] text-[#000]">Batafsil <ChevronRight size={18} /></button>
                                 </div>
                         </div>
-                    </div>
+                    </Link>
                 )}
                 {items[1] && (
-                    <div className="bg-white h-[580px] pb-7 shadow-[2px_2px_10px_#0004] rounded-xl p-4">
+                    <Link to={`/collection/${items[1].slug}`} className="bg-white h-[580px] pb-7 shadow-[2px_2px_10px_#0004] rounded-xl p-4">
                         <img className="w-full h-1/2 rounded-lg" src={items[1].images?.[0]?.url} alt="Pick" />
                         <div className="h-1/2 flex flex-col justify-between">
                             <div>
@@ -80,10 +81,10 @@ const HomeCollection = () => {
                                     <button className="flex gap-2 items-center rounded-full px-4 py-1.5 mt-3 border-2 border-[#d3ad59] text-[#000]">Batafsil <ChevronRight size={18} /></button>
                                 </div>
                         </div>
-                    </div>
+                    </Link>
                 )}
                 {items[2] && (
-                    <div className="bg-white h-[580px] pb-7 shadow-[2px_2px_10px_#0004] rounded-xl p-4">
+                    <Link to={`/collection/${items[2].slug}`} className="bg-white h-[580px] pb-7 shadow-[2px_2px_10px_#0004] rounded-xl p-4">
                         <img className="w-full h-1/2 rounded-lg" src={items[2].images?.[0]?.url} alt="Pick" />
                         <div className="h-1/2 flex flex-col justify-between">
                             <div>
@@ -96,7 +97,7 @@ const HomeCollection = () => {
                                     <button className="flex gap-2 items-center rounded-full px-4 py-1.5 mt-3 border-2 border-[#d3ad59] text-[#000]">Batafsil <ChevronRight size={18} /></button>
                                 </div>
                         </div>
-                    </div>
+                    </Link>
                 )}
 
                 
