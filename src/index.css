@@ -5,6 +5,21 @@
     --textFont: "Inter";
 }
 
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    width: 8px;
+    background: #2b4d78;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    border: 1px solid #fff;
+    background: #d3ad59;
+}
+
 .purMod::-webkit-scrollbar {
     width: 6px;
 }

@@ -5,7 +5,7 @@ import Logo from "../../assets/logo.png"
 
 const FIRST_MIN = 1600
 const ROUTE_MIN = 900
-const OPEN_MS = 850
+const FADE_MS = 400
 
 const PATTERN = `url("data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><g fill="none" stroke="#d3ad59" stroke-width="1.2"><rect x="20" y="20" width="32" height="32"/><rect x="20" y="20" width="32" height="32" transform="rotate(45 36 36)"/><circle cx="36" cy="36" r="4"/></g></svg>',
@@ -85,7 +85,7 @@ const PageLoader = () => {
         setTimeout(() => {
           first.current = false
           setPhase("hidden")
-        }, OPEN_MS),
+        }, FADE_MS),
       )
     })
 
@@ -104,7 +104,9 @@ const PageLoader = () => {
     }
   }, [phase])
 
-  const open = phase !== "cover"
+  if (phase === "hidden") return null
+
+  const fading = phase === "reveal"
   const barMs = (phase === "cover" ? (first.current ? FIRST_MIN : ROUTE_MIN) : 0) + 200
 
   return (
@@ -112,29 +114,24 @@ const PageLoader = () => {
       role="status"
       aria-live="polite"
       aria-label={t("page_loader.aria_label")}
-      className={`fixed inset-0 z-[100] overflow-hidden ${phase === "hidden" ? "invisible" : "visible"}`}
-      style={{ pointerEvents: phase === "hidden" ? "none" : "auto" }}
+      className="fixed inset-0 z-[100] overflow-hidden"
+      style={{
+        opacity: fading ? 0 : 1,
+        transitionProperty: "opacity",
+        transitionDuration: `${FADE_MS}ms`,
+        transitionTimingFunction: "ease-out",
+        backgroundColor: "#1f3a5c",
+        backgroundImage: "linear-gradient(160deg,#2b4d78 0%,#1f3a5c 55%,#0b1f38 100%)",
+      }}
     >
       <style>{css}</style>
 
-      {/* Markazdan tashqariga kengayib ochiladigan parda */}
       <div
-        className="absolute inset-0 ease-[cubic-bezier(.72,0,.22,1)]"
-        style={{
-          backgroundImage: "linear-gradient(160deg,#2b4d78 0%,#1f3a5c 55%,#0b1f38 100%)",
-          clipPath: open ? "circle(0% at 50% 50%)" : "circle(150% at 50% 50%)",
-          transitionProperty: "clip-path",
-          transitionDuration: `${OPEN_MS}ms`,
-        }}
-      >
-        <div className="absolute inset-0 opacity-[0.08]" style={{ backgroundImage: PATTERN }} />
-      </div>
+        className="pointer-events-none absolute inset-0 opacity-[0.08]"
+        style={{ backgroundImage: PATTERN }}
+      />
 
-      <div
-        className={`absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center text-white duration-300 ${
-          open ? "scale-95 opacity-0" : "opacity-100"
-        }`}
-      >
+      <div className="relative flex h-full flex-col items-center justify-center gap-5 px-6 text-center text-white">
         <div className="sl-rise relative flex items-center justify-center">
           <Emblem />
           <img src={Logo} alt="" className="absolute h-12 w-auto object-contain max-sm:h-10" />
