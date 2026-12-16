@@ -5,6 +5,19 @@
     --textFont: "Inter";
 }
 
+.purMod::-webkit-scrollbar {
+    width: 6px;
+}
+.purMod::-webkit-scrollbar-track {
+    width: 6px;
+    background: transparent;
+}
+.purMod::-webkit-scrollbar-thumb {
+    border: 1px solid #fff;
+    border-radius: 10px;
+    background: #1f3a5c;
+}
+
 .titleFont {
     font-family: var(--titleFont);
 }

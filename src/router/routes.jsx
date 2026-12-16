@@ -1,6 +1,8 @@
 import About from "../pages/about/about";
 import Announcements from "../pages/announcements/announcements";
 import AnnouncementsDetail from "../pages/announcementsDetail/announcementsDetail";
+import Login from "../pages/auth/Login";
+import Register from "../pages/auth/Register";
 import Collection from "../pages/collection/collection";
 import CollectionDetail from "../pages/collectionDetail/collectionDetail";
 import Contact from "../pages/contact/contact";
@@ -9,6 +11,8 @@ import Gallery from "../pages/gallery/gallery";
 import Home from "../pages/home/home";
 import News from "../pages/news/news";
 import NewsDetail from "../pages/newsDetail/newsDetail";
+import Profile from "../pages/profile/profile";
+import Tickets from "../pages/tickets/tickets";
 
 export const routes = [
     {
@@ -65,5 +69,25 @@ export const routes = [
         id: 11,
         path: "/announcements/:slug",
         element: <AnnouncementsDetail />
+    },
+    {
+        id: 12,
+        path: "/tickets",
+        element: <Tickets />
+    },
+    {
+        id: 13,
+        path: "/login",
+        element: <Login />
+    },
+    {
+        id: 14,
+        path: "/register",
+        element: <Register />
+    },
+    {
+        id: 15,
+        path: "/profile",
+        element: <Profile />
     }
 ]

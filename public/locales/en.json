@@ -12,5 +12,475 @@
     "news": "News",
     "announcements": "Announcements",
     "contact": "CONTACT"
+  },
+    "home_slider": {
+    "museum_label": "Khiva Museum",
+    "about_museum": "About Museum",
+    "slide_aria": "Slide {{index}}",
+    "prev_aria": "Previous",
+    "next_aria": "Next",
+    "slides": {
+      "slide_1": {
+        "title": "ICHAN QAL'A",
+        "subtitle": "Khiva city, Khorezm region"
+      },
+      "slide_2": {
+        "title": "ARDA KHIVA - MODERN LIFE IN HISTORIC KHIVA",
+        "subtitle": "Khiva city, Khorezm region"
+      },
+      "slide_3": {
+        "title": "KALTA MINOR - UNFINISHED SYMBOL OF KHIVA",
+        "subtitle": "Khiva city, Khorezm region"
+      }
+    }
+  },
+    "home_intro": {
+    "title": "Khiva State Museum-Reserve – Historical Heritage Since 1970",
+    "description": "Founded in 1970, the Khiva State Museum-Reserve is a prestigious cultural and educational institution dedicated to preserving and showcasing the rich historical heritage of Khiva and its surrounding region. As a multidisciplinary center, the museum plays a vital role in research, conservation, and public education. It houses an extensive collection reflecting the art, architecture, and daily life traditions of Khiva's past. The museum serves not only as a guardian of the city's cultural heritage, but also as a center for fostering historical awareness and appreciation among locals and visitors alike. Since its establishment, the Khiva State Museum-Reserve has played a key role in supporting scientific research and promoting cultural dialogue, solidifying its place as a premier institution for preserving the history of Uzbekistan.",
+    "details": "Learn more"
+  },
+    "statistics": {
+    "museum_label": "Khiva Museum",
+    "title": "Our Heritage Metrics",
+    "items": {
+      "stat_1": "1000+ year old monuments",
+      "stat_2": "Exclusive monuments of Khiva",
+      "stat_3": "Silk Road monuments",
+      "stat_4": "Research projects"
+    }
+  },
+    "home_collection": {
+    "title": "Khorezm Cultural Heritage Collection",
+    "description": "The rich collection of the Khiva State Museum-Reserve showcases unique exhibits preserved over centuries. Discover the history and culture of the Khorezm people through traditional ceramics, national costumes, and ancient weaponry.",
+    "loading": "Loading",
+    "error": "Error",
+    "details": "Learn more"
+  },
+    "home_gallery": {
+    "museum_label": "Khiva Museum",
+    "title": "Photo Gallery",
+    "details": "Learn more",
+    "loading": "Loading",
+    "error": "Error"
+  },
+    "home_news": {
+    "museum_label": "Khiva Museum",
+    "title": "News",
+    "all": "All",
+    "details": "Learn more",
+    "empty": "No news yet",
+    "error": "Error loading news"
+  },
+    "about_page": {
+    "banner": {
+      "eyebrow": "Khiva Museum",
+      "title": "About Museum"
+    },
+    "history": {
+      "eyebrow": "Echo of Centuries",
+      "title": "Historical Path",
+      "items": {
+        "item_1": {
+          "year": "5th–4th centuries BC",
+          "title": "Emergence of the City of Khiva",
+          "text": "According to archaeologists, Khiva emerged in the 5th–4th centuries BC. Legend has it that the city grew around the Kheyvak well."
+        },
+        "item_2": {
+          "year": "10th century",
+          "title": "First Written Sources",
+          "text": "The earliest written records of Khiva date back to the 10th century. The city became a major trading hub on the Great Silk Road."
+        },
+        "item_3": {
+          "year": "1511",
+          "title": "Establishment of the Khorezm (Khiva) Khanate",
+          "text": "The khanate was founded in 1511 with Urgench as its initial capital. In the early 17th century, after the Amu Darya river changed its course, the capital was moved to Khiva."
+        },
+        "item_4": {
+          "year": "19th century",
+          "title": "Prosperity under the Kungrat Dynasty",
+          "text": "In 1804, power passed to the Kungrat dynasty. Khiva flourished under Muhammad Rahim Khan (1806–1825) and Allakuli Khan (1825–1840)."
+        },
+        "item_5": {
+          "year": "1920",
+          "title": "Abolition of the Khanate",
+          "text": "In early 1920, the khanate was abolished and replaced by the Khorezm People's Soviet Republic."
+        },
+        "item_6": {
+          "year": "1967–1969",
+          "title": "Museum-Reserve Status",
+          "text": "In 1967, Ichan-Qal'a was granted the status of a State Architectural and Historical Reserve, and since 1969 it has operated as a museum-reserve."
+        },
+        "item_7": {
+          "year": "1990",
+          "title": "Inscribed on the UNESCO List",
+          "text": "In 1990, Ichan-Qal'a was inscribed on the UNESCO World Heritage List, becoming the first such site in Uzbekistan."
+        }
+      }
+    },
+    "values": {
+      "eyebrow": "Our Principles",
+      "title": "Our Mission & Duty",
+      "items": {
+        "mission": {
+          "title": "Our Mission",
+          "text": "To preserve the cultural heritage of Khiva and pass it on to future generations."
+        },
+        "values": {
+          "title": "Our Values",
+          "text": "Respect for history, authenticity, and attention to every guest are our core principles."
+        },
+        "goal": {
+          "title": "Our Goal",
+          "text": "To bring the museum to an international level by uniting science, education, and tourism."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "Welcome",
+      "title": "Experience the History of Khiva with Your Own Eyes",
+      "description": "Visit the museum or contact us with your questions. We look forward to welcoming you.",
+      "contact": "Contact Us",
+      "view_collection": "View Collection"
+    }
+  },
+    "employees_page": {
+    "banner": {
+      "eyebrow": "Khiva Museum",
+      "title": "Employees"
+    },
+    "photo_alt_fallback": "Employee",
+    "error": "Error",
+    "empty": "No employees found"
+  },
+    "collection_page": {
+    "banner": {
+      "eyebrow": "Khiva Museum",
+      "title": "Museum Collection"
+    },
+    "details": "Learn more",
+    "error": "Error",
+    "empty": "No data available yet",
+    "prev_aria": "Previous",
+    "next_aria": "Next"
+  },
+    "gallery_page": {
+    "banner": {
+      "eyebrow": "Khiva Museum",
+      "title": "Gallery"
+    },
+    "error": "Error",
+    "prev_aria": "Previous",
+    "next_aria": "Next"
+  },
+    "news_page": {
+    "banner": {
+      "eyebrow": "Khiva Museum",
+      "title": "News"
+    },
+    "details": "Learn more",
+    "empty": "No news yet",
+    "error": "Error loading news"
+  },
+    "news_detail": {
+    "banner": {
+      "eyebrow": "Khiva Museum",
+      "title": "News"
+    },
+    "share": {
+      "button": "Share",
+      "telegram": "Telegram",
+      "copied": "Copied",
+      "copy_link": "Copy link"
+    },
+    "all_news": "All news",
+    "error": "Error"
+  },
+    "announcements_page": {
+    "banner": {
+      "eyebrow": "Khiva Museum",
+      "title": "Announcements"
+    },
+    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "new_badge": "New announcement",
+    "other_announcements": "Other announcements",
+    "details": "Learn more",
+    "empty": "No announcements yet",
+    "error": "Error"
+  },
+    "announcements_detail": {
+    "banner": {
+      "eyebrow": "Khiva Museum",
+      "title": "Announcements"
+    },
+    "share": {
+      "button": "Share",
+      "telegram": "Telegram",
+      "copied": "Copied",
+      "copy_link": "Copy link"
+    },
+    "all_announcements": "All announcements",
+    "error": "Error"
+  },
+    "contact_page": {
+    "banner": {
+      "eyebrow": "Khiva Museum",
+      "title": "Contact Us"
+    },
+    "info": {
+      "address": "Khiva city, Ichan-Qal'a",
+      "phone": "+998 55 604 63 43",
+      "email": "info@khivamuseum.uz",
+      "hours": "Daily: 09:00 – 18:00"
+    },
+    "aside": {
+      "eyebrow": "Contact",
+      "title": "Get in Touch",
+      "description": "If you have questions about tours, tickets, or the museum, leave a message. We will reply shortly.",
+      "address_label": "Address",
+      "phone_label": "Phone",
+      "email_label": "Email",
+      "hours_label": "Working Hours"
+    },
+    "form": {
+      "title": "Send a Message",
+      "subtitle": "Fill in all fields and submit.",
+      "first_name_label": "First Name",
+      "first_name_placeholder": "Ali",
+      "last_name_label": "Last Name",
+      "last_name_placeholder": "Valiyev",
+      "phone_label": "Phone",
+      "phone_placeholder": "90 123 45 67",
+      "email_label": "Email",
+      "email_placeholder": "ali@mail.com",
+      "message_label": "Message",
+      "message_placeholder": "Write your message...",
+      "submit": "Send",
+      "sending": "Sending..."
+    },
+    "validation": {
+      "phone_incomplete": "Please enter the full phone number ({{count}} digits)."
+    },
+    "success_default": "Your message has been sent. We will contact you shortly!",
+    "errors": {
+      "rate_limit": "Too many messages sent. Please try again later.",
+      "network": "Could not connect to the server. Check your internet connection.",
+      "default": "Error sending message!"
+    }
+  },
+    "tickets_page": {
+    "banner": {
+      "eyebrow": "Khiva Museum",
+      "title": "Tickets"
+    },
+    "categories": {
+      "all": "All",
+      "ADULT": "Adults",
+      "CHILD": "Children",
+      "STUDENT": "Students",
+      "FAMILY": "Family",
+      "PENSIONER": "Pensioners",
+      "FOREIGNER": "Foreign citizens",
+      "VIP": "VIP"
+    },
+    "card": {
+      "museum_label": "Khiva Museum",
+      "ticket_badge": "Ticket",
+      "currency": "UZS",
+      "person_count_label": "Persons",
+      "person_count_value": "{{count}} persons",
+      "valid_days_label": "Valid for",
+      "valid_days_value": "{{days}} days",
+      "visiting_hours_label": "Visiting hours",
+      "age_restriction_label": "Age",
+      "valid_range_label": "Sale period",
+      "included_services": "Included in price",
+      "rules": "Rules",
+      "buy": "Buy ticket"
+    },
+    "empty": "No tickets available yet",
+    "error": "Error",
+    "prev_aria": "Previous",
+    "next_aria": "Next"
+  },
+    "purchase_modal": {
+    "step_progress": "Step {{current}} of {{total}}",
+    "close_aria": "Close",
+    "confirm_close": "The ticket has not been confirmed yet. Close the window?",
+    "currency": "UZS",
+    "validation": {
+      "name_required": "Please enter your name",
+      "email_invalid": "Invalid email address",
+      "phone_invalid": "Invalid phone number",
+      "date_required": "Please select a date",
+      "date_past": "Past dates cannot be selected"
+    },
+    "errors": {
+      "generic": "An error occurred. Please try again"
+    },
+    "form": {
+      "full_name_label": "Full name",
+      "email_label": "Email",
+      "phone_label": "Phone",
+      "visit_date_label": "Visit date",
+      "quantity_label": "Number of tickets",
+      "decrease_aria": "Decrease",
+      "increase_aria": "Increase",
+      "total_label": "Total",
+      "get_code": "Get code"
+    },
+    "code": {
+      "instruction": "A verification code has been sent to <1>{{email}}</1>. If you don't see it, check your \"Spam\" folder.",
+      "input_aria": "Verification code",
+      "verify": "Verify",
+      "resend_wait": "Resend ({{seconds}} s)",
+      "resend": "Resend code",
+      "resent_success": "Code resent",
+      "edit_details": "Edit details"
+    },
+    "done": {
+      "title": "Ticket confirmed",
+      "sent_notice": "The full e-ticket has been sent to {{email}}",
+      "ticket_number_label": "Ticket number",
+      "visit_date_label": "Visit date",
+      "valid_until_label": "Valid",
+      "valid_until_value": "until {{date}}",
+      "quantity_label": "Ticket count",
+      "total_persons_label": "Total persons",
+      "total_label": "Total",
+      "close": "Close"
+    }
+  },
+    "user_menu": {
+    "logout_modal": {
+      "title": "Log out of your account?",
+      "description": "You will need your email and password to sign in again.",
+      "cancel": "No",
+      "confirm": "Log out"
+    },
+    "login_aria": "Log in",
+    "profile_aria": "Profile",
+    "my_profile": "My Profile",
+    "logout": "Log out"
+  },
+    "profile_page": {
+    "header": {
+      "eyebrow": "Personal Cabinet",
+      "fallback_name": "My Profile",
+      "logout": "Log out",
+      "avatar_aria": "Open profile picture"
+    },
+    "tabs": {
+      "tickets": "My Tickets",
+      "settings": "Settings"
+    },
+    "tickets": {
+      "visit_label": "Visit",
+      "currency": "UZS",
+      "quantity_label": "Tickets",
+      "quantity_value": "{{count}} pcs",
+      "total_persons_label": "Persons",
+      "valid_until_label": "Valid until",
+      "total_label": "Total",
+      "purchased_at": "Purchased: {{date}}",
+      "total_orders": "Total: {{count}} orders",
+      "retry": "Try again",
+      "empty_title": "You don't have any tickets yet",
+      "empty_subtitle": "Purchase your first ticket online",
+      "buy_ticket": "Buy ticket",
+      "prev_aria": "Previous",
+      "next_aria": "Next",
+      "status": {
+        "used": "Used",
+        "expired": "Expired",
+        "confirmed": "Confirmed",
+        "pending": "Pending",
+        "cancelled": "Cancelled"
+      }
+    },
+    "settings": {
+      "name_card": {
+        "title": "Personal Information",
+        "subtitle": "Your first and last name",
+        "first_name_label": "First Name",
+        "last_name_label": "Last Name",
+        "save": "Save",
+        "saved_success": "Information saved"
+      },
+      "email_card": {
+        "title": "Email",
+        "subtitle": "New email is verified with a code",
+        "current_email_label": "Current email",
+        "new_email_label": "New email",
+        "send_code": "Send code",
+        "code_sent_success": "Code sent to new email",
+        "same_email_error": "This is your current email",
+        "enter_code_prompt": "Enter the code sent to {{email}}",
+        "verify": "Verify",
+        "cancel": "Cancel",
+        "resend_wait": "Resend ({{seconds}} s)",
+        "resend": "Resend code",
+        "changed_success": "Email updated"
+      },
+      "password_card": {
+        "title": "Security",
+        "subtitle": "Update password",
+        "old_password_label": "Old password",
+        "new_password_label": "New password",
+        "repeat_password_label": "Repeat password",
+        "submit": "Change password",
+        "mismatch_error": "New passwords do not match",
+        "changed_success": "Password updated"
+      }
+    },
+    "avatar_modal": {
+      "title": "Profile Picture",
+      "close_aria": "Close",
+      "image_alt": "Profile picture",
+      "invalid_type": "Upload only JPG, PNG, WEBP, or AVIF images",
+      "max_size": "Image size must not exceed 10 MB",
+      "uploaded_success": "Picture updated",
+      "deleted_success": "Picture deleted",
+      "confirm_delete_prompt": "Delete profile picture?",
+      "confirm_no": "No",
+      "confirm_yes": "Yes, delete",
+      "change": "Change",
+      "upload": "Upload picture",
+      "delete": "Delete"
+    }
+  },
+    "footer": {
+    "brand_prefix": "Khiva",
+    "brand_highlight": "Museum",
+    "logo_alt": "Khiva Museum",
+    "description": "We preserve the history, culture, and heritage of ancient Khiva and pass them on to future generations.",
+    "address": "Khorezm region, Khiva, Boltaev street, 41",
+    "columns": {
+      "museum": "Museum",
+      "info": "Information",
+      "find_us": "Find Us"
+    },
+    "museum_links": {
+      "home": "Home",
+      "about": "About Museum",
+      "collection": "Museum Collection",
+      "gallery": "Gallery"
+    },
+    "info_links": {
+      "news": "News",
+      "announcements": "Announcements",
+      "contact": "Contact"
+    },
+    "socials": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "telegram": "Telegram",
+      "youtube": "YouTube"
+    },
+    "open_in_maps": "Open in Maps",
+    "copyright": "© 2026. All rights reserved. Developed by",
+    "scroll_top_aria": "Scroll to top"
   }
+
+
+
 }

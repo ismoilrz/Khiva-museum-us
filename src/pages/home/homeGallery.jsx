@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import Api from "../../api/api.service"
+import { useTranslation } from "react-i18next"
 import { ChevronRight } from "lucide-react"
 
 import Lightbox from "yet-another-react-lightbox"
@@ -15,6 +16,7 @@ const layout = [
 ]
 
 const HomeGallery = () => {
+  const { t } = useTranslation()
   const [data, setData] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -28,7 +30,7 @@ const HomeGallery = () => {
         const res = await Api.get("/gallery")
         setData(res.data.data || res.data)
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Xatolik")
+        setError(err instanceof Error ? err.message : t("home_gallery.error"))
       } finally {
         setLoading(false)
       }
@@ -37,7 +39,7 @@ const HomeGallery = () => {
     fetchData()
   }, [])
 
-  if (loading) return <p>Yuklanmoqda</p>
+  if (loading) return <p>{t("home_gallery.loading")}</p>
   if (error) return <p>{error}</p>
 
   const items = data.slice(0, 5)
@@ -52,11 +54,19 @@ const HomeGallery = () => {
     <section className="relative pt-0 pb-25">
       <div className="container">
         <div className="flex w-full items-center justify-between pb-8 pt-10">
-          <h2 className="titleFont text-5xl font-semibold text-[#2b4d78] max-md:text-4xl max-sm:text-3xl">
-            Foto Galereya
-          </h2>
+          <div>
+            <span className="textFont text-xs uppercase tracking-[0.35em] text-[#b8913c]">{t("home_gallery.museum_label")}</span>
+            <h2 className="titleFont mt-2 text-5xl font-semibold text-[#2b4d78] max-md:text-4xl max-sm:text-3xl">
+              {t("home_gallery.title")}
+            </h2>
+            <span className="mt-3 flex items-center gap-3 text-[#d3ad59]">
+              <span className="h-px w-16 bg-[#d3ad59]" />
+              <span className="text-sm">❖</span>
+              <span className="h-px w-8 bg-[#d3ad59]/50" />
+            </span>
+          </div>
           <Link to={'/galery'} className="textFont flex items-center gap-2 duration-200 hover:bg-[#2b4d78] rounded-full bg-[#d3ad59] px-4 py-2 text-lg text-white max-sm:px-3 max-sm:text-[14px]">
-            Batafsil <ChevronRight size={18} />
+            {t("home_gallery.details")} <ChevronRight size={18} />
           </Link>
         </div>
 

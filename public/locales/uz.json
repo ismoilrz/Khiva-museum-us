@@ -12,5 +12,475 @@
     "news": "Yangiliklar",
     "announcements": "E'lonlar",
     "contact": "ALOQA"
+  },
+    "home_slider": {
+    "museum_label": "Xiva muzeyi",
+    "about_museum": "Muzey haqida",
+    "slide_aria": "{{index}}-slayd",
+    "prev_aria": "Oldingi",
+    "next_aria": "Keyingi",
+    "slides": {
+      "slide_1": {
+        "title": "ICHAN QAL'A",
+        "subtitle": "Xorazm viloyati Xiva shahri"
+      },
+      "slide_2": {
+        "title": "ARDA KHIVA - TARIXIY XIVADA ZAMONAVIY HAYOT",
+        "subtitle": "Xorazm viloyati Xiva shahri"
+      },
+      "slide_3": {
+        "title": "KALTA MINOR - XIVANING TUGALLANMAGAN RAMZI",
+        "subtitle": "Xorazm viloyati Xiva shahri"
+      }
+    }
+  },
+    "home_intro": {
+    "title": "Xiva davlat muzey qo'riqxonasi – 1970 yildan beri tarix merosi",
+    "description": "Xiva davlat muzey qo'riqxonasi 1970 yilda tashkil etilgan bo‘lib, Xiva va uning atrofi hududning boy tarixiy merosini saqlash va namoyish etishga bag‘ishlangan nufuzli madaniy va ta’lim muassasasidir. Ko‘p tarmoqli markaz sifatida muzey tadqiqot, konservatsiya va omma ta’limida muhim rol o‘ynaydi. U Xivaning o'tmishidagi san’at, me’morlik va kundalik hayot an’analari aks etgan keng kolleksiyaga ega. Muzey shahar madaniy merosining nafaqat qo‘riqchisi, balki mahalliy aholi va mehmonlar orasida tarixiy ongni rivojlantirish va qadrlash uchun markaz sifatida xizmat qiladi. Tashkil topganidan buyon Xiva davlat muzey qo'riqxonasi ilmiy tadqiqotlarni qo‘llab-quvvatlash va madaniy muloqotni rivojlantirishda muhim rol o‘ynab, O‘zbekiston tarixini asrashda asosiy muassasa sifatida o‘z o‘rnini mustahkamladi.",
+    "details": "Batafsil"
+  },
+    "statistics": {
+    "museum_label": "Xiva muzeyi",
+    "title": "Merosimiz ko'rsatkichlari",
+    "items": {
+      "stat_1": "1000+ yillik yodgorliklar",
+      "stat_2": "Xiva eksklyuziv yodgorliklari",
+      "stat_3": "Ipak yo‘li yodgorliklari",
+      "stat_4": "Tadqiqot loyihalari"
+    }
+  },
+    "home_collection": {
+    "title": "Xorazm madaniy merosi kolleksiyasi",
+    "description": "Xiva davlat muzey qo'riqxonasining boy to'plamida asrlar davomida saqlanib kelgan noyob eksponatlar namoyish etilmoqda. An'anaviy keramika, milliy kiyimlar va qadimiy qurol-yarog'lar orqali Xorazm xalqining tarixini va madaniyatini kashf eting.",
+    "loading": "Yuklanmoqda",
+    "error": "Xatolik",
+    "details": "Batafsil"
+  },
+    "home_gallery": {
+    "museum_label": "Xiva muzeyi",
+    "title": "Foto Galereya",
+    "details": "Batafsil",
+    "loading": "Yuklanmoqda",
+    "error": "Xatolik"
+  },
+    "home_news": {
+    "museum_label": "Xiva muzeyi",
+    "title": "Yangiliklar",
+    "all": "Barchasi",
+    "details": "Batafsil",
+    "empty": "Hozircha yangiliklar yo'q",
+    "error": "Yangiliklarni yuklashda xatolik"
+  },
+    "about_page": {
+    "banner": {
+      "eyebrow": "Xiva muzeyi",
+      "title": "Muzey haqida"
+    },
+    "history": {
+      "eyebrow": "Asrlar sadosi",
+      "title": "Tarixiy yo'l",
+      "items": {
+        "item_1": {
+          "year": "Mil. av. V–IV asrlar",
+          "title": "Xiva shahrining paydo bo'lishi",
+          "text": "Arxeologlarning fikricha, Xiva miloddan avvalgi V–IV asrlarda vujudga kelgan. Rivoyatlarga ko'ra, shahar Xeyvak qudug'i atrofida o'sib chiqqan."
+        },
+        "item_2": {
+          "year": "X asr",
+          "title": "Birinchi yozma manbalar",
+          "text": "Xiva haqidagi dastlabki yozma ma'lumotlar X asrga oid. Shahar Buyuk Ipak yo'lidagi savdo maskaniga aylangan."
+        },
+        "item_3": {
+          "year": "1511",
+          "title": "Xorazm (Xiva) xonligining tashkil topishi",
+          "text": "Xonlik 1511-yilda tashkil topgan va dastlab Urganch poytaxt bo'lgan. XVII asr boshlarida Amudaryo oqimi o'zgargach, poytaxt Xivaga ko'chirildi."
+        },
+        "item_4": {
+          "year": "XIX asr",
+          "title": "Qo'ng'irotlar davrida gullab-yashnash",
+          "text": "1804-yildan hokimiyat Qo'ng'irotlar sulolasiga o'tdi. Muhammad Rahimxon (1806–1825) va Olloqulixon (1825–1840) davrida Xiva rivojlandi."
+        },
+        "item_5": {
+          "year": "1920",
+          "title": "Xonlikning tugatilishi",
+          "text": "1920-yil boshida xonlik tugatilib, uning o'rnida Xorazm Xalq Sovet Respublikasi tashkil etildi."
+        },
+        "item_6": {
+          "year": "1967–1969",
+          "title": "Muzey-qo'riqxona maqomi",
+          "text": "1967-yilda Ichan-Qal'a davlat arxitektura-tarixiy qo'riqxonasi maqomini oldi, 1969-yildan esa muzey-qo'riqxona sifatida faoliyat yuritmoqda."
+        },
+        "item_7": {
+          "year": "1990",
+          "title": "YUNESKO ro'yxatiga kiritildi",
+          "text": "Ichan-Qal'a 1990-yilda YUNESKOning Butunjahon merosi ro'yxatiga kiritildi va O'zbekistondagi birinchi shunday obyekt bo'ldi."
+        }
+      }
+    },
+    "values": {
+      "eyebrow": "Tamoyillarimiz",
+      "title": "Bizning vazifamiz",
+      "items": {
+        "mission": {
+          "title": "Missiyamiz",
+          "text": "Xiva madaniy merosini asrab-avaylash va kelajak avlodlarga yetkazish."
+        },
+        "values": {
+          "title": "Qadriyatlarimiz",
+          "text": "Tarixga hurmat, haqqoniylik va har bir mehmonga e'tibor bizning asosiy tamoyillarimiz."
+        },
+        "goal": {
+          "title": "Maqsadimiz",
+          "text": "Ilm-fan, ta'lim va turizmni birlashtirib, muzeyni xalqaro darajaga olib chiqish."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "Xush kelibsiz",
+      "title": "Xiva tarixini o'z ko'zingiz bilan ko'ring",
+      "description": "Muzeyga tashrif buyuring yoki savollaringiz bilan biz bilan bog'laning. Sizni kutib qolamiz.",
+      "contact": "Bog'lanish",
+      "view_collection": "Kolleksiyani ko'rish"
+    }
+  },
+    "employees_page": {
+    "banner": {
+      "eyebrow": "Xiva muzeyi",
+      "title": "Xodimlar"
+    },
+    "photo_alt_fallback": "Xodim",
+    "error": "Xatolik",
+    "empty": "Xodimlar topilmadi"
+  },
+    "collection_page": {
+    "banner": {
+      "eyebrow": "Xiva muzeyi",
+      "title": "Muzey Kollektsiyasi"
+    },
+    "details": "Batafsil",
+    "error": "Xatolik",
+    "empty": "Hozircha ma'lumot yo'q",
+    "prev_aria": "Oldingi",
+    "next_aria": "Keyingi"
+  },
+    "gallery_page": {
+    "banner": {
+      "eyebrow": "Xiva muzeyi",
+      "title": "Galereya"
+    },
+    "error": "Xatolik",
+    "prev_aria": "Oldingi",
+    "next_aria": "Keyingi"
+  },
+    "news_page": {
+    "banner": {
+      "eyebrow": "Xiva muzeyi",
+      "title": "Yangiliklar"
+    },
+    "details": "Batafsil",
+    "empty": "Hozircha yangiliklar yo'q",
+    "error": "Yangiliklarni yuklashda xatolik"
+  },
+    "news_detail": {
+    "banner": {
+      "eyebrow": "Xiva muzeyi",
+      "title": "Yangiliklar"
+    },
+    "share": {
+      "button": "Ulashish",
+      "telegram": "Telegram",
+      "copied": "Nusxalandi",
+      "copy_link": "Havolani nusxalash"
+    },
+    "all_news": "Barcha yangiliklar",
+    "error": "Xatolik"
+  },
+    "announcements_page": {
+    "banner": {
+      "eyebrow": "Xiva muzeyi",
+      "title": "E'lonlar"
+    },
+    "months": ["Yan", "Fev", "Mar", "Apr", "May", "Iyn", "Iyl", "Avg", "Sen", "Okt", "Noy", "Dek"],
+    "new_badge": "Yangi e'lon",
+    "other_announcements": "Boshqa e'lonlar",
+    "details": "Batafsil",
+    "empty": "Hozircha e'lonlar yo'q",
+    "error": "Xatolik"
+  },
+    "announcements_detail": {
+    "banner": {
+      "eyebrow": "Xiva muzeyi",
+      "title": "E'lonlar"
+    },
+    "share": {
+      "button": "Ulashish",
+      "telegram": "Telegram",
+      "copied": "Nusxalandi",
+      "copy_link": "Havolani nusxalash"
+    },
+    "all_announcements": "Barcha e'lonlar",
+    "error": "Xatolik"
+  },
+    "contact_page": {
+    "banner": {
+      "eyebrow": "Xiva muzeyi",
+      "title": "Bog'lanish"
+    },
+    "info": {
+      "address": "Xiva shahri, Ichan-Qal'a",
+      "phone": "+998 55 604 63 43",
+      "email": "info@khivamuseum.uz",
+      "hours": "Har kuni: 09:00 – 18:00"
+    },
+    "aside": {
+      "eyebrow": "Aloqa",
+      "title": "Biz bilan bog'laning",
+      "description": "Ekskursiya, chiptalar yoki muzey haqida savolingiz bo'lsa, xabar qoldiring. Tez orada javob beramiz.",
+      "address_label": "Manzil",
+      "phone_label": "Telefon",
+      "email_label": "Email",
+      "hours_label": "Ish vaqti"
+    },
+    "form": {
+      "title": "Xabar yuborish",
+      "subtitle": "Barcha maydonlarni to'ldiring va yuboring.",
+      "first_name_label": "Ism",
+      "first_name_placeholder": "Ali",
+      "last_name_label": "Familiya",
+      "last_name_placeholder": "Valiyev",
+      "phone_label": "Telefon",
+      "phone_placeholder": "90 123 45 67",
+      "email_label": "Email",
+      "email_placeholder": "ali@mail.com",
+      "message_label": "Xabar",
+      "message_placeholder": "Xabaringizni yozing...",
+      "submit": "Yuborish",
+      "sending": "Yuborilmoqda..."
+    },
+    "validation": {
+      "phone_incomplete": "Telefon raqamni to'liq kiriting ({{count}} ta raqam)."
+    },
+    "success_default": "Xabaringiz yuborildi. Tez orada siz bilan bog'lanamiz!",
+    "errors": {
+      "rate_limit": "Juda ko'p xabar yuborildi. Birozdan keyin qayta urinib ko'ring.",
+      "network": "Serverga ulanib bo'lmadi. Internetni tekshiring.",
+      "default": "Xabarni yuborishda xatolik!"
+    }
+  },
+    "tickets_page": {
+    "banner": {
+      "eyebrow": "Xiva muzeyi",
+      "title": "Chiptalar"
+    },
+    "categories": {
+      "all": "Hammasi",
+      "ADULT": "Kattalar",
+      "CHILD": "Bolalar",
+      "STUDENT": "Talabalar",
+      "FAMILY": "Oilaviy",
+      "PENSIONER": "Pensionerlar",
+      "FOREIGNER": "Xorijiy fuqarolar",
+      "VIP": "VIP"
+    },
+    "card": {
+      "museum_label": "Xiva muzeyi",
+      "ticket_badge": "Chipta",
+      "currency": "so'm",
+      "person_count_label": "Kishi soni",
+      "person_count_value": "{{count}} kishi",
+      "valid_days_label": "Amal qilish",
+      "valid_days_value": "{{days}} kun",
+      "visiting_hours_label": "Tashrif vaqti",
+      "age_restriction_label": "Yosh",
+      "valid_range_label": "Sotuv muddati",
+      "included_services": "Narxga kiradi",
+      "rules": "Qoidalar",
+      "buy": "Sotib olish"
+    },
+    "empty": "Hozircha chiptalar yo'q",
+    "error": "Xatolik",
+    "prev_aria": "Oldingi",
+    "next_aria": "Keyingi"
+  },
+    "purchase_modal": {
+    "step_progress": "{{current}} / {{total}} bosqich",
+    "close_aria": "Yopish",
+    "confirm_close": "Chipta hali tasdiqlanmadi. Oynani yopasizmi?",
+    "currency": "so'm",
+    "validation": {
+      "name_required": "Ismingizni kiriting",
+      "email_invalid": "Email noto'g'ri",
+      "phone_invalid": "Telefon raqami noto'g'ri",
+      "date_required": "Sanani tanlang",
+      "date_past": "O'tgan sanani tanlab bo'lmaydi"
+    },
+    "errors": {
+      "generic": "Xatolik yuz berdi. Qaytadan urinib ko'ring"
+    },
+    "form": {
+      "full_name_label": "Ism va familiya",
+      "email_label": "Email",
+      "phone_label": "Telefon",
+      "visit_date_label": "Tashrif sanasi",
+      "quantity_label": "Chiptalar soni",
+      "decrease_aria": "Kamaytirish",
+      "increase_aria": "Ko'paytirish",
+      "total_label": "Jami",
+      "get_code": "Kodni olish"
+    },
+    "code": {
+      "instruction": "Tasdiqlash kodi <1>{{email}}</1> manziliga yuborildi. Xat ko'rinmasa, \"Spam\" papkasini ham tekshiring.",
+      "input_aria": "Tasdiqlash kodi",
+      "verify": "Tasdiqlash",
+      "resend_wait": "Qayta yuborish ({{seconds}} s)",
+      "resend": "Kodni qayta yuborish",
+      "resent_success": "Kod qayta yuborildi",
+      "edit_details": "Ma'lumotlarni o'zgartirish"
+    },
+    "done": {
+      "title": "Chipta tasdiqlandi",
+      "sent_notice": "To'liq elektron chipta {{email}} manziliga yuborildi",
+      "ticket_number_label": "Chipta raqami",
+      "visit_date_label": "Tashrif sanasi",
+      "valid_until_label": "Amal qiladi",
+      "valid_until_value": "{{date}} gacha",
+      "quantity_label": "Chiptalar soni",
+      "total_persons_label": "Kishi soni",
+      "total_label": "Jami",
+      "close": "Yopish"
+    }
+  },
+    "user_menu": {
+    "logout_modal": {
+      "title": "Hisobdan chiqasizmi?",
+      "description": "Qayta kirish uchun email va parolingiz kerak bo'ladi.",
+      "cancel": "Yo'q",
+      "confirm": "Chiqish"
+    },
+    "login_aria": "Kirish",
+    "profile_aria": "Profil",
+    "my_profile": "Profilim",
+    "logout": "Chiqish"
+  },
+    "profile_page": {
+    "header": {
+      "eyebrow": "Shaxsiy kabinet",
+      "fallback_name": "Mening profilim",
+      "logout": "Chiqish",
+      "avatar_aria": "Profil rasmini ochish"
+    },
+    "tabs": {
+      "tickets": "Mening chiptalarim",
+      "settings": "Sozlamalar"
+    },
+    "tickets": {
+      "visit_label": "Tashrif",
+      "currency": "so'm",
+      "quantity_label": "Chiptalar",
+      "quantity_value": "{{count}} ta",
+      "total_persons_label": "Kishi soni",
+      "valid_until_label": "Amal qiladi",
+      "total_label": "Jami",
+      "purchased_at": "Xarid qilingan: {{date}}",
+      "total_orders": "Jami: {{count}} ta buyurtma",
+      "retry": "Qayta urinish",
+      "empty_title": "Hozircha chiptalaringiz yo'q",
+      "empty_subtitle": "Birinchi chiptangizni onlayn xarid qiling",
+      "buy_ticket": "Chipta olish",
+      "prev_aria": "Oldingi",
+      "next_aria": "Keyingi",
+      "status": {
+        "used": "Ishlatilgan",
+        "expired": "Muddati o'tgan",
+        "confirmed": "Tasdiqlangan",
+        "pending": "Kutilmoqda",
+        "cancelled": "Bekor qilingan"
+      }
+    },
+    "settings": {
+      "name_card": {
+        "title": "Shaxsiy ma'lumotlar",
+        "subtitle": "Ism va familiyangiz",
+        "first_name_label": "Ism",
+        "last_name_label": "Familiya",
+        "save": "Saqlash",
+        "saved_success": "Ma'lumotlar saqlandi"
+      },
+      "email_card": {
+        "title": "Email",
+        "subtitle": "Yangi email kod bilan tasdiqlanadi",
+        "current_email_label": "Hozirgi email",
+        "new_email_label": "Yangi email",
+        "send_code": "Kod yuborish",
+        "code_sent_success": "Kod yangi emailga yuborildi",
+        "same_email_error": "Bu sizning hozirgi emailingiz",
+        "enter_code_prompt": "{{email}} manziliga kelgan kodni kiriting",
+        "verify": "Tasdiqlash",
+        "cancel": "Bekor qilish",
+        "resend_wait": "Qayta yuborish ({{seconds}} s)",
+        "resend": "Qayta yuborish",
+        "changed_success": "Email o'zgartirildi"
+      },
+      "password_card": {
+        "title": "Xavfsizlik",
+        "subtitle": "Parolni yangilash",
+        "old_password_label": "Eski parol",
+        "new_password_label": "Yangi parol",
+        "repeat_password_label": "Takrorlang",
+        "submit": "Parolni o'zgartirish",
+        "mismatch_error": "Yangi parollar bir xil emas",
+        "changed_success": "Parol o'zgartirildi"
+      }
+    },
+    "avatar_modal": {
+      "title": "Profil rasmi",
+      "close_aria": "Yopish",
+      "image_alt": "Profil rasmi",
+      "invalid_type": "Faqat JPG, PNG, WEBP yoki AVIF rasm yuklang",
+      "max_size": "Rasm hajmi 10 MB dan oshmasin",
+      "uploaded_success": "Rasm yangilandi",
+      "deleted_success": "Rasm o'chirildi",
+      "confirm_delete_prompt": "Profil rasmini o'chirasizmi?",
+      "confirm_no": "Yo'q",
+      "confirm_yes": "Ha, o'chirish",
+      "change": "O'zgartirish",
+      "upload": "Rasm yuklash",
+      "delete": "O'chirish"
+    }
+  },
+    "footer": {
+    "brand_prefix": "Xiva",
+    "brand_highlight": "muzeyi",
+    "logo_alt": "Xiva muzeyi",
+    "description": "Qadimiy Xiva tarixi, madaniyati va me'rosini asrab-avaylash hamda kelajak avlodlarga yetkazish maqsadida faoliyat yuritamiz.",
+    "address": "Xorazm viloyati, Xiva, Boltaev ko'chasi, 41-uy",
+    "columns": {
+      "museum": "Muzey",
+      "info": "Axborot",
+      "find_us": "Bizni toping"
+    },
+    "museum_links": {
+      "home": "Bosh sahifa",
+      "about": "Muzey haqida",
+      "collection": "Muzey kollektsiyasi",
+      "gallery": "Galereya"
+    },
+    "info_links": {
+      "news": "Yangiliklar",
+      "announcements": "E'lonlar",
+      "contact": "Aloqa"
+    },
+    "socials": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "telegram": "Telegram",
+      "youtube": "YouTube"
+    },
+    "open_in_maps": "Xaritada ochish",
+    "copyright": "© 2026. Barcha huquqlar himoyalangan. Developed by",
+    "scroll_top_aria": "Tepaga"
   }
+
+
+
 }
