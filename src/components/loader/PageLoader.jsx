@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react"
 import { useLocation } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import Logo from "../../assets/logo.png"
 
 const FIRST_MIN = 1600
-const ROUTE_MIN = 900 
-const OPEN_MS = 800 
+const ROUTE_MIN = 900
+const OPEN_MS = 850
 
 const PATTERN = `url("data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><g fill="none" stroke="#d3ad59" stroke-width="1.2"><rect x="20" y="20" width="32" height="32"/><rect x="20" y="20" width="32" height="32" transform="rotate(45 36 36)"/><circle cx="36" cy="36" r="4"/></g></svg>',
@@ -13,7 +14,7 @@ const PATTERN = `url("data:image/svg+xml,${encodeURIComponent(
 const css = `
 @keyframes sl-draw { 0% { stroke-dashoffset: 1; } 55%,100% { stroke-dashoffset: 0; } }
 @keyframes sl-spin { to { transform: rotate(360deg); } }
-@keyframes sl-pulse { 0%,100% { transform: scale(.7); opacity: .6; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes sl-pulse { 0%,100% { transform: scale(.75); opacity: .65; } 50% { transform: scale(1.15); opacity: 1; } }
 @keyframes sl-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes sl-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .sl-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sl-draw 2.2s ease-in-out infinite; }
@@ -34,15 +35,25 @@ const Emblem = () => (
     </g>
     <g className="sl-spin" fill="none" stroke="#d3ad59" strokeWidth="2" strokeLinejoin="round">
       <rect className="sl-draw" pathLength="1" x="26" y="26" width="68" height="68" />
-      <rect className="sl-draw" pathLength="1" x="26" y="26" width="68" height="68" transform="rotate(45 60 60)" style={{ animationDelay: ".3s" }} />
+      <rect
+        className="sl-draw"
+        pathLength="1"
+        x="26"
+        y="26"
+        width="68"
+        height="68"
+        transform="rotate(45 60 60)"
+        style={{ animationDelay: ".3s" }}
+      />
     </g>
     <circle className="sl-pulse" cx="60" cy="60" r="7" fill="#d3ad59" />
   </svg>
 )
 
 const PageLoader = () => {
+  const { t } = useTranslation()
   const { pathname } = useLocation()
-  const [phase, setPhase] = useState("cover") 
+  const [phase, setPhase] = useState("cover")
   const [round, setRound] = useState(0)
   const first = useRef(true)
 
@@ -52,9 +63,14 @@ const PageLoader = () => {
     const timers = []
     let cancelled = false
 
-    setPhase("cover")
-    setRound((n) => n + 1)
     window.scrollTo(0, 0)
+    timers.push(
+      setTimeout(() => {
+        if (cancelled) return
+        setPhase("cover")
+        setRound((n) => n + 1)
+      }, 0),
+    )
 
     const minDone = new Promise((resolve) => timers.push(setTimeout(resolve, min)))
     const loaded =
@@ -89,27 +105,29 @@ const PageLoader = () => {
   }, [phase])
 
   const open = phase !== "cover"
-  const panel = "absolute top-0 h-full w-1/2 bg-[#1f3a5c] ease-[cubic-bezier(.77,0,.18,1)]"
-  const panelStyle = { transitionProperty: "transform", transitionDuration: `${OPEN_MS}ms`, backgroundImage: `linear-gradient(160deg,#2b4d78 0%,#1f3a5c 55%,#0b1f38 100%)` }
   const barMs = (phase === "cover" ? (first.current ? FIRST_MIN : ROUTE_MIN) : 0) + 200
 
   return (
     <div
       role="status"
       aria-live="polite"
-      aria-label="Yuklanmoqda"
+      aria-label={t("page_loader.aria_label")}
       className={`fixed inset-0 z-[100] overflow-hidden ${phase === "hidden" ? "invisible" : "visible"}`}
       style={{ pointerEvents: phase === "hidden" ? "none" : "auto" }}
     >
       <style>{css}</style>
 
-      <div className={`${panel} left-0 ${open ? "-translate-x-full" : "translate-x-0"}`} style={panelStyle}>
+      {/* Markazdan tashqariga kengayib ochiladigan parda */}
+      <div
+        className="absolute inset-0 ease-[cubic-bezier(.72,0,.22,1)]"
+        style={{
+          backgroundImage: "linear-gradient(160deg,#2b4d78 0%,#1f3a5c 55%,#0b1f38 100%)",
+          clipPath: open ? "circle(0% at 50% 50%)" : "circle(150% at 50% 50%)",
+          transitionProperty: "clip-path",
+          transitionDuration: `${OPEN_MS}ms`,
+        }}
+      >
         <div className="absolute inset-0 opacity-[0.08]" style={{ backgroundImage: PATTERN }} />
-        <span className="absolute right-0 top-0 h-full w-px bg-[#d3ad59]/60" />
-      </div>
-      <div className={`${panel} right-0 ${open ? "translate-x-full" : "translate-x-0"}`} style={panelStyle}>
-        <div className="absolute inset-0 opacity-[0.08]" style={{ backgroundImage: PATTERN }} />
-        <span className="absolute left-0 top-0 h-full w-px bg-[#d3ad59]/60" />
       </div>
 
       <div
@@ -124,16 +142,19 @@ const PageLoader = () => {
 
         <div className="sl-rise" style={{ animationDelay: ".15s" }}>
           <p className="titleFont text-2xl font-semibold tracking-wide max-sm:text-xl">
-            Xiva <span className="text-[#d3ad59]">muzeyi</span>
+            {t("page_loader.brand_prefix")} <span className="text-[#d3ad59]">{t("page_loader.brand_highlight")}</span>
           </p>
           <p className="textFont mt-2 flex items-center justify-center gap-3 text-[11px] uppercase tracking-[0.35em] text-white/60">
             <span className="h-px w-8 bg-[#d3ad59]/70" />
-            Yuklanmoqda
+            {t("page_loader.loading_text")}
             <span className="h-px w-8 bg-[#d3ad59]/70" />
           </p>
         </div>
 
-        <div className="sl-rise h-[3px] w-56 overflow-hidden rounded-full bg-white/15 max-sm:w-44" style={{ animationDelay: ".3s" }}>
+        <div
+          className="sl-rise h-[3px] w-56 overflow-hidden rounded-full bg-white/15 max-sm:w-44"
+          style={{ animationDelay: ".3s" }}
+        >
           <div key={round} className="sl-bar h-full w-full rounded-full bg-[#d3ad59]" style={{ "--sl-bar": `${barMs}ms` }} />
         </div>
       </div>

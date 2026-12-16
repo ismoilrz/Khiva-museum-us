@@ -479,6 +479,12 @@
     "open_in_maps": "Открыть на карте",
     "copyright": "© 2026. Все права защищены. Developed by",
     "scroll_top_aria": "Наверх"
+  },
+    "page_loader": {
+    "aria_label": "Загрузка",
+    "brand_prefix": "Музей",
+    "brand_highlight": "Хивы",
+    "loading_text": "Загрузка"
   }
 
 

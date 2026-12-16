@@ -479,6 +479,12 @@
     "open_in_maps": "Xaritada ochish",
     "copyright": "© 2026. Barcha huquqlar himoyalangan. Developed by",
     "scroll_top_aria": "Tepaga"
+  },
+    "page_loader": {
+    "aria_label": "Yuklanmoqda",
+    "brand_prefix": "Xiva",
+    "brand_highlight": "muzeyi",
+    "loading_text": "Yuklanmoqda"
   }
 
 

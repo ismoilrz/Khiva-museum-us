@@ -479,6 +479,12 @@
     "open_in_maps": "Open in Maps",
     "copyright": "© 2026. All rights reserved. Developed by",
     "scroll_top_aria": "Scroll to top"
+  },
+    "page_loader": {
+    "aria_label": "Loading",
+    "brand_prefix": "Khiva",
+    "brand_highlight": "Museum",
+    "loading_text": "Loading"
   }
 
 
