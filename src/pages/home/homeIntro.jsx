@@ -2,6 +2,7 @@ import { Tickets } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import Pick from "../../assets/homeIntro.webp"
 import Nq from "../../assets/naqsh1-removebg-preview.png"
+import { Link } from "react-router-dom"
 
 const HomeIntro = () => {
   const { t } = useTranslation()
@@ -16,8 +17,8 @@ const HomeIntro = () => {
                 {t("home_intro.description")}
             </p>
             <div className="flex gap-1 mt-6 max-lg:w-full max-lg:flex max-lg:justify-center max-md:pt-6">
-                <button className="flex items-center gap-2 px-4 border-2 text-white bg-[#d3ad59] border-[#d3ad59] py-2 bg-none rounded-l-full bg-cover bg-center">{t("buy_ticket")} <Tickets size={18} /></button>
-                <button className="px-4 border-2 text-white bg-[#d3ad59] border-[#d3ad59] py-2 bg-none rounded-r-full bg-cover bg-center">{t("home_intro.details")}</button>
+                <Link to={"/tickets"} className="flex items-center gap-2 px-4 border-2 text-white bg-[#d3ad59] border-[#d3ad59] py-2 bg-none rounded-l-full bg-cover bg-center">{t("buy_ticket")} <Tickets size={18} /></Link>
+                <Link to={"/aboutmuseum"} className="px-4 border-2 text-white bg-[#d3ad59] border-[#d3ad59] py-2 bg-none rounded-r-full bg-cover bg-center">{t("home_intro.details")}</Link>
             </div>
         </div>
         <div className="h-full max-lg:w-[70%] max-md:w-[80%] max-sm:w-[90%] max-lg:mx-auto">

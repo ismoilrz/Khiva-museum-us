@@ -35,8 +35,6 @@ const CountUp = ({ value, start, duration = 2200 }) => {
   )
 }
 
-const Corner = ({ className }) => <span className={`absolute h-4 w-4 border-[#d3ad59] ${className}`} aria-hidden="true" />
-
 const Ornament = () => (
   <span className="flex items-center justify-center gap-3 text-[#d3ad59]" aria-hidden="true">
     <span className="h-px w-14 bg-gradient-to-r from-transparent to-[#d3ad59]" />
@@ -108,11 +106,6 @@ const Statistics = () => {
             >
               <article className="group relative h-full overflow-hidden rounded-2xl bg-white px-6 pb-9 pt-12 text-center shadow-[0_20px_40px_-24px_rgba(31,58,92,0.45)] ring-1 ring-[#d3ad59]/40 duration-500 hover:-translate-y-2 hover:shadow-[0_30px_50px_-22px_rgba(31,58,92,0.55)] hover:ring-[#d3ad59]">
                 <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#b8913c] via-[#f0d58a] to-[#b8913c]" />
-                <span className="pointer-events-none absolute inset-2.5 rounded-xl border border-[#d3ad59]/25" />
-                <Corner className="left-4 top-5 border-l border-t" />
-                <Corner className="right-4 top-5 border-r border-t" />
-                <Corner className="bottom-4 left-4 border-b border-l" />
-                <Corner className="bottom-4 right-4 border-b border-r" />
 
                 <span className="pointer-events-none absolute -bottom-8 -right-8 select-none text-[#d3ad59]/15 duration-500 group-hover:scale-110 group-hover:text-[#d3ad59]/25 [&>svg]:h-[130px] [&>svg]:w-[130px] [&>svg]:stroke-[1.2]">
                   {st.icon}
