@@ -155,7 +155,6 @@ const About = () => {
         </div>
       </div>
 
-      {/* 2. Missiya va qadriyatlar */}
       <div className="relative bg-[#f8f3e8] py-20 max-sm:py-14">
         <div className="container relative">
           <SectionTitle eyebrow={t("about_page.values.eyebrow")} title={t("about_page.values.title")} />
@@ -166,13 +165,13 @@ const About = () => {
               return (
                 <article
                   key={v.title}
-                  className="group relative overflow-hidden rounded-2xl border border-[#d3ad59]/40 bg-white p-8 text-center shadow-[0_14px_34px_-20px_rgba(31,58,92,0.5)] duration-300 hover:-translate-y-1.5 hover:border-[#d3ad59] max-sm:p-6"
+                  className="group relative overflow-hidden rounded-2xl border border-[#d3ad59]/40 bg-white p-8 text-center shadow-[0_14px_34px_-20px_rgba(31,58,92,0.5)]"
                 >
-                  <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-t-full rounded-b-xl bg-[linear-gradient(160deg,#2b4d78,#1f3a5c)] text-[#d3ad59] duration-300 group-hover:rounded-xl">
+                  <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl bg-[linear-gradient(160deg,#2b4d78,#1f3a5c)] text-[#d3ad59]">
                     <Icon size={28} />
                   </span>
                   <h3 className="titleFont mt-5 text-2xl font-semibold text-[#2b4d78]">{v.title}</h3>
-                  <span className="mx-auto my-3 block h-px w-10 bg-[#d3ad59] duration-300 group-hover:w-20" />
+                  <span className="mx-auto my-3 block h-px w-16 bg-[#d3ad59]" />
                   <p className="textFont text-[15px] leading-relaxed text-[#1f3a5c]/70">{v.text}</p>
                 </article>
               )

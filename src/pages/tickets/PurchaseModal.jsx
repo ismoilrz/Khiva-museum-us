@@ -1,10 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Trans, useTranslation } from "react-i18next"
-import { Check, ChevronLeft, LoaderCircle, Mail, Minus, Plus, X } from "lucide-react"
+import { Check, ChevronLeft, LoaderCircle, Mail, Minus, Plus, Ticket, X } from "lucide-react"
+import { useNavigate } from "react-router-dom"
 import Api from "../../api/api.service"
 import { authConfig } from "../../utils/auth"
 
 const STORAGE_KEY = "ticket_pending_order"
+const MY_TICKETS_PATH = "/profile?tab=tickets"
 const RESEND_SECONDS = 60
 const CODE_LENGTH = 6
 
@@ -112,6 +114,7 @@ const Row = ({ label, value }) => (
 
 const PurchaseModal = ({ ticket, lang, onClose }) => {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const dialogRef = useRef(null)
   const backdropPressed = useRef(false)
 
@@ -166,8 +169,9 @@ const PurchaseModal = ({ ticket, lang, onClose }) => {
     setMessage({ type: "error", text: general })
   }
 
-  const requestClose = () => {
+  const requestClose = (force = false) => {
     if (busy) return
+    if (step === "done" && force !== true) return
     if (step === "code" && !window.confirm(t("purchase_modal.confirm_close"))) return
     clearPending()
     onClose()
@@ -195,7 +199,7 @@ const PurchaseModal = ({ ticket, lang, onClose }) => {
         customerPhone: cleanPhone(form.customerPhone),
         quantity: form.quantity,
         visitDate: form.visitDate,
-      }, authConfig()) // token: chipta hisobingizga bog'lanadi
+      }, authConfig())
 
       const next = {
         ticket,
@@ -291,7 +295,7 @@ const PurchaseModal = ({ ticket, lang, onClose }) => {
           </div>
           <button
             type="button"
-            onClick={requestClose}
+            onClick={() => requestClose(true)}
             disabled={Boolean(busy)}
             aria-label={t("purchase_modal.close_aria")}
             className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 duration-200 hover:bg-white/20 disabled:opacity-40"
@@ -479,9 +483,17 @@ const PurchaseModal = ({ ticket, lang, onClose }) => {
               />
             </dl>
 
-            <SubmitButton type="button" onClick={onClose}>
-              {t("purchase_modal.done.close")}
+            <SubmitButton type="button" onClick={() => navigate(MY_TICKETS_PATH)}>
+              <Ticket size={18} />
+              {t("purchase_modal.done.my_tickets", "Mening chiptalarim")}
             </SubmitButton>
+            <button
+              type="button"
+              onClick={onClose}
+              className="titleFont flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#2b4d78] bg-white px-5 py-3 text-base font-semibold text-[#2b4d78] duration-300 hover:bg-[#2b4d78] hover:text-white"
+            >
+              {t("purchase_modal.done.close")}
+            </button>
           </div>
         )}
       </div>

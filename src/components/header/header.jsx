@@ -160,10 +160,10 @@ const Header = () => {
                 <div key={item.id} className="group relative">
                   <button type="button" className={`${navClass(groupActive)} cursor-pointer`}>
                     {t(item.label)}
-                    <ChevronDown size={15} className="duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
+                    <ChevronDown size={15} className="duration-200 group-hover:rotate-180 group-has-[:focus-visible]:rotate-180" />
                   </button>
 
-                  <div className="invisible absolute left-1/2 top-full -translate-x-1/2 translate-y-1 pt-3 opacity-0 duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  <div className="invisible absolute left-1/2 top-full -translate-x-1/2 translate-y-1 pt-3 opacity-0 duration-200 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                     <div className="flex min-w-[210px] flex-col gap-0.5 rounded-xl border-t-2 border-[#d3ad59] bg-white p-2 shadow-xl">
                       {item.param.map((sub) => (
                         <NavLink

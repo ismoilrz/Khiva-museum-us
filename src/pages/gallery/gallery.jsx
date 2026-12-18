@@ -4,7 +4,7 @@ import Api from "../../api/api.service"
 import Lightbox from "yet-another-react-lightbox"
 import "yet-another-react-lightbox/styles.css"
 import Loading from "../../components/loader/loading"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react"
 
 const PAGE_SIZE = 8
 
@@ -85,14 +85,18 @@ const Gallery = () => {
                 <div
                   key={item.id}
                   onClick={() => setLightboxIndex(startIndex + i)}
-                  className="aspect-[4/3] rounded-xl overflow-hidden cursor-pointer"
+                  className="group relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer"
                 >
                   <img
                     src={item.url}
                     alt=""
                     loading="lazy"
-                    className="w-full h-full object-cover duration-500 hover:scale-110"
+                    className="w-full h-full object-cover duration-500 group-hover:scale-110"
                   />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1f38]/60 via-transparent to-transparent opacity-0 duration-300 group-hover:opacity-100" />
+                  <span className="pointer-events-none absolute bottom-3 right-3 flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-[#d3ad59] text-[#1f3a5c] opacity-0 shadow-md duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                    <Maximize2 size={17} />
+                  </span>
                 </div>
               ))}
             </div>

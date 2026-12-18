@@ -1,11 +1,37 @@
 import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
+import { useNavigate, useLocation } from "react-router-dom"
+import { createPortal } from "react-dom"
 import Api from "../../api/api.service"
 import Loading from "../../components/loader/loading"
 import PurchaseModal, { getPendingTicket } from "./PurchaseModal"
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Hourglass, ShieldCheck, Ticket, Users } from "lucide-react"
+import {
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Hourglass,
+  Lock,
+  LogIn,
+  ShieldCheck,
+  Ticket,
+  UserPlus,
+  Users,
+  X,
+} from "lucide-react"
 
 const PAGE_SIZE = 6
+
+const AUTH_KEYS = ["token", "accessToken", "access_token"]
+
+const isLoggedIn = () => {
+  try {
+    return AUTH_KEYS.some((k) => Boolean(localStorage.getItem(k)))
+  } catch {
+    return false
+  }
+}
 
 const NOTCH_Y = 236 
 const NOTCH_R = 14 
@@ -201,6 +227,87 @@ const TicketCard = ({ ticket, lang, onBuy, categoryLabel }) => {
   )
 }
 
+const AuthRequiredModal = ({ onClose, onLogin, onRegister }) => {
+  const { t } = useTranslation()
+
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose()
+    const prev = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    window.addEventListener("keydown", onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener("keydown", onKey)
+    }
+  }, [onClose])
+
+  return createPortal(
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0b1f38]/60 p-4 backdrop-blur-sm"
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)]"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={t("tickets_page.auth_modal.close_aria", "Yopish")}
+          className="absolute right-3 top-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-white/80 duration-200 hover:bg-white/15 hover:text-white"
+        >
+          <X size={20} />
+        </button>
+
+        <div className="flex flex-col items-center bg-[linear-gradient(150deg,#2b4d78_0%,#1f3a5c_100%)] px-6 pb-7 pt-9 text-center text-white">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#d3ad59] bg-[#d3ad59]/15 text-[#d3ad59]">
+            <Lock size={28} />
+          </span>
+          <h3 className="titleFont mt-4 text-2xl font-semibold leading-snug max-sm:text-xl">
+            {t("tickets_page.auth_modal.title", "Chipta xarid qilish uchun")}
+          </h3>
+          <span className="mt-3 flex items-center gap-3 text-[#d3ad59]">
+            <span className="h-px w-10 bg-[#d3ad59]" />
+            <span className="text-xs">❖</span>
+            <span className="h-px w-10 bg-[#d3ad59]" />
+          </span>
+        </div>
+
+        <div className="px-6 pb-6 pt-6">
+          <p className="textFont text-center text-[15px] leading-relaxed text-[#1f3a5c]/75">
+            {t(
+              "tickets_page.auth_modal.text",
+              "Chipta xarid qilish uchun ro'yxatdan o'ting yoki hisobingizga kiring."
+            )}
+          </p>
+
+          <div className="mt-6 flex flex-col gap-3">
+            <button
+              type="button"
+              onClick={onLogin}
+              className="titleFont flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#d3ad59] px-5 py-3 text-base font-semibold text-[#1f3a5c] duration-300 hover:bg-[#2b4d78] hover:text-white"
+            >
+              <LogIn size={18} />
+              {t("tickets_page.auth_modal.login", "Hisobga kirish")}
+            </button>
+            <button
+              type="button"
+              onClick={onRegister}
+              className="titleFont flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#2b4d78] bg-white px-5 py-3 text-base font-semibold text-[#2b4d78] duration-300 hover:bg-[#2b4d78] hover:text-white"
+            >
+              <UserPlus size={18} />
+              {t("tickets_page.auth_modal.register", "Ro'yxatdan o'tish")}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>,
+    document.body
+  )
+}
+
 const Tickets = () => {
   const [data, setData] = useState([])
   const [meta, setMeta] = useState({ lastPage: 1 })
@@ -213,6 +320,8 @@ const Tickets = () => {
 
   const { t, i18n } = useTranslation()
   const currentLang = i18n.language || "uz"
+  const navigate = useNavigate()
+  const location = useLocation()
 
   const CATEGORIES = [
     { value: "", label: t("tickets_page.categories.all") },
@@ -269,9 +378,19 @@ const Tickets = () => {
     listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
   }
 
-  const [selected, setSelected] = useState(getPendingTicket)
+  const [selected, setSelected] = useState(() => (isLoggedIn() ? getPendingTicket() : null))
 
-  const handleBuy = (ticket) => setSelected(ticket)
+  const [authModal, setAuthModal] = useState(false)
+
+  const handleBuy = (ticket) => {
+    if (!isLoggedIn()) {
+      setAuthModal(true)
+      return
+    }
+    setSelected(ticket)
+  }
+
+  const goAuth = (path) => navigate(path, { state: { from: location.pathname } })
 
   return (
     <section className="bg-white">
@@ -413,6 +532,14 @@ const Tickets = () => {
           )}
         </div>
       </div>
+
+      {authModal && (
+        <AuthRequiredModal
+          onClose={() => setAuthModal(false)}
+          onLogin={() => goAuth("/login")}
+          onRegister={() => goAuth("/register")}
+        />
+      )}
 
       {selected && (
         <PurchaseModal
