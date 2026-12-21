@@ -106,7 +106,7 @@ const HomeTopSlider = () => {
                 {slide.subtitle}
               </p>
 
-              <div className="hs-in mt-9 flex flex-wrap gap-4 max-sm:mt-6 max-sm:gap-3" style={{ "--d": ".85s" }}>
+              {/* <div className="hs-in mt-9 flex flex-wrap gap-4 max-sm:mt-6 max-sm:gap-3" style={{ "--d": ".85s" }}>
                 <Link
                   to="/tickets"
                   className="titleFont flex items-center gap-2 rounded-full bg-[#d3ad59] px-8 py-3.5 font-semibold text-[#1f3a5c] duration-300 hover:bg-white max-sm:px-6 max-sm:py-3 max-sm:text-sm"
@@ -120,7 +120,7 @@ const HomeTopSlider = () => {
                 >
                   {t("home_slider.about_museum")}
                 </Link>
-              </div>
+              </div> */}
             </div>
           </SwiperSlide>
         ))}

@@ -383,6 +383,7 @@
       "total_label": "Итого",
       "purchased_at": "Куплено: {{date}}",
       "total_orders": "Всего: {{count}} заказов",
+      "unit_price_label": "Цена",
       "retry": "Повторить",
       "empty_title": "У вас пока нет билетов",
       "empty_subtitle": "Купите свой первый билет онлайн",

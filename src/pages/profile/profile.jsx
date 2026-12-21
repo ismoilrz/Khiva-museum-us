@@ -35,6 +35,14 @@ const getStatus = (order, t) => {
   return { label: order.status, style: "bg-slate-100 text-slate-600" }
 }
 
+// Bir dona chipta narxi: backend yuborgan maydon bo'lsa o'shani, bo'lmasa umumiy narxni songa bo'lib olamiz
+const getUnitPrice = (order) => {
+  const direct = order.ticketPrice ?? order.unitPrice ?? order.price ?? order.ticket?.price
+  if (direct !== undefined && direct !== null) return Number(direct)
+  const qty = Number(order.quantity) || 1
+  return Number(order.totalPrice || 0) / qty
+}
+
 const Info = ({ label, value }) => (
   <div>
     <dt className="textFont text-[10.5px] uppercase tracking-[0.14em] text-[#1f3a5c]/45">{label}</dt>
@@ -63,16 +71,25 @@ const OrderCard = ({ order }) => {
           <span className={`titleFont rounded-full px-3 py-1 text-xs font-semibold ${status.style}`}>{status.label}</span>
         </div>
 
-        <dl className="mt-4 grid grid-cols-4 gap-4 max-md:grid-cols-2">
+        <dl className="mt-4 grid grid-cols-3 gap-4 max-sm:grid-cols-2">
           <Info label={t("profile_page.tickets.quantity_label")} value={t("profile_page.tickets.quantity_value", { count: order.quantity })} />
           <Info label={t("profile_page.tickets.total_persons_label")} value={order.totalPersons} />
           <Info label={t("profile_page.tickets.valid_until_label")} value={formatDate(order.validUntil)} />
-          <Info label={t("profile_page.tickets.total_label")} value={`${formatPrice(order.totalPrice)} ${t("profile_page.tickets.currency")}`} />
         </dl>
 
-        <p className="textFont mt-4 border-t border-[#1f3a5c]/10 pt-3 text-xs text-[#1f3a5c]/50">
-          {order.customerName} · {t("profile_page.tickets.purchased_at", { date: formatDate(order.createdAt) })}
-        </p>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#1f3a5c]/10 pt-3">
+          <p className="textFont text-xs text-[#1f3a5c]/50">
+            {order.customerName} · {t("profile_page.tickets.purchased_at", { date: formatDate(order.createdAt) })}
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="titleFont rounded-full px-3 py-1 text-xs font-semibold text-[#fff] bg-[#1f3a5c]">
+              {t("profile_page.tickets.unit_price_label")}: {formatPrice(getUnitPrice(order))} {t("profile_page.tickets.currency")}
+            </span>
+            <span className="titleFont rounded-full bg-[#d3ad59]/70 px-3 py-1 text-xs font-bold text-[#000]">
+              {t("profile_page.tickets.total_label")}: {formatPrice(order.totalPrice)} {t("profile_page.tickets.currency")}
+            </span>
+          </div>
+        </div>
       </div>
     </article>
   )
@@ -657,7 +674,6 @@ const Profile = () => {
       </div>
 
       <div className="container relative -mt-8 px-4">
-        {/* Bo'limlar */}
         <div className="mx-auto flex w-fit max-w-full gap-1 rounded-full bg-white p-1.5 shadow-[0_15px_35px_-15px_rgba(31,58,92,0.45)]">
           {TABS.map(({ key, label, icon: Icon }) => (
             <button

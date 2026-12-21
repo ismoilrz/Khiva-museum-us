@@ -383,6 +383,7 @@
       "total_label": "Total",
       "purchased_at": "Purchased: {{date}}",
       "total_orders": "Total: {{count}} orders",
+      "unit_price_label": "Price",
       "retry": "Try again",
       "empty_title": "You don't have any tickets yet",
       "empty_subtitle": "Purchase your first ticket online",

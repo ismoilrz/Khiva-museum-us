@@ -383,6 +383,7 @@
       "total_label": "Jami",
       "purchased_at": "Xarid qilingan: {{date}}",
       "total_orders": "Jami: {{count}} ta buyurtma",
+      "unit_price_label": "Narxi",
       "retry": "Qayta urinish",
       "empty_title": "Hozircha chiptalaringiz yo'q",
       "empty_subtitle": "Birinchi chiptangizni onlayn xarid qiling",
