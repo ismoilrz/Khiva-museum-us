@@ -6,6 +6,7 @@ import Loading from "../../components/loader/loading"
 import { ArrowLeft, CalendarDays, Check, Eye, Link2, Send, Share2, ZoomIn } from "lucide-react"
 import Lightbox from "yet-another-react-lightbox"
 import "yet-another-react-lightbox/styles.css"
+import Seo from "../../components/seo/Seo"
 
 const ShareButton = ({ title }) => {
   const { t } = useTranslation()
@@ -185,6 +186,12 @@ const NewsDetail = () => {
 
   return (
     <div className="bg-white min-h-screen">
+      <Seo
+        title={title}
+        description={item?.description?.[currentLang]}
+        image={images[0]?.url}
+        type="article"
+      />
       <div className="h-[420px] max-sm:h-[320px] w-full relative overflow-hidden">
         <img className="h-full w-full object-cover blur-[3px] scale-105" src="https://img.pac.ru/resorts/213093/422456/big/BA50999F7F0001015388D5174B197A6A.jpg" alt="" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#1f3a5c]/80 via-[#1f3a5c]/60 to-[#1f3a5c]/90 z-10 flex flex-col justify-end items-center text-white pb-24 max-sm:pb-16 px-4 text-center">

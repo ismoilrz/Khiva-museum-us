@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next"
 import { ArrowLeft, CalendarFold, Eye, ZoomIn } from "lucide-react"
 import Lightbox from "yet-another-react-lightbox"
 import "yet-another-react-lightbox/styles.css"
+import Seo from "../../components/seo/Seo"
 
 const CollectionDetail = () => {
   const { slug } = useParams()
@@ -57,7 +58,12 @@ const CollectionDetail = () => {
 
   return (
     <div className="bg-white">
-      {/* HERO */}
+      <Seo
+        title={title}
+        description={item?.content?.[currentLang]}
+        image={images[0]?.url}
+        type="article"
+      />
       <div className="relative h-[420px] w-full overflow-hidden max-sm:h-[320px]">
         <img
           className="h-full w-full scale-105 object-cover blur-[3px]"
@@ -81,7 +87,7 @@ const CollectionDetail = () => {
         
 
         <div className="grid grid-cols-[1.1fr_1fr] items-start gap-12 max-lg:grid-cols-1 max-lg:gap-8">
-          <div className="lg:sticky lg:top-6">
+          <div className="lg:sticky lg:top-18">
             <div className="relative">
               <span className="absolute -bottom-3 -right-3 h-full w-full rounded-xl border-2 border-[#d3ad59] max-sm:hidden" />
 
@@ -152,7 +158,7 @@ const CollectionDetail = () => {
 
             <div
               className="textFont text-justify space-y-4 text-lg leading-relaxed text-[#1f3a5c]/80 max-sm:text-sm [&_p]:mb-4"
-              dangerouslySetInnerHTML={{ __html: item.description?.[currentLang] }}
+              dangerouslySetInnerHTML={{ __html: item.content?.[currentLang] }}
             />
           </div>
         </div>
