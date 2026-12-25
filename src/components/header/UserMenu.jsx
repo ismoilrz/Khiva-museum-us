@@ -5,7 +5,7 @@ import { LogOut, User } from "lucide-react"
 import { logout, useAuth } from "../../utils/auth"
 
 const boxClass =
-  "flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-white/10 text-white duration-200 hover:border-[#d3ad59]"
+  "flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#2f5688]/30 bg-white text-[#2f5688] duration-200 hover:bg-[#0001]"
 
 export const LogoutModal = ({ onConfirm, onClose }) => {
   const { t } = useTranslation()
@@ -31,7 +31,7 @@ export const LogoutModal = ({ onConfirm, onClose }) => {
         onClose()
       }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="m-auto w-[calc(100%-2rem)] max-w-[380px] rounded-3xl bg-white p-0 text-[#1f3a5c] shadow-2xl backdrop:bg-[#0b1f38]/75 backdrop:backdrop-blur-sm"
+      className="m-auto w-[calc(100%-2rem)] max-w-[380px] rounded-3xl bg-white p-0 text-[#2f5688] backdrop:bg-[#2f5688]/40 backdrop:backdrop-blur-sm"
     >
       <div className="p-7 text-center">
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-50 text-red-600">
@@ -40,13 +40,13 @@ export const LogoutModal = ({ onConfirm, onClose }) => {
         <h2 id="logout-title" className="titleFont mt-4 text-xl font-semibold">
           {t("user_menu.logout_modal.title")}
         </h2>
-        <p className="textFont mt-2 text-sm text-[#1f3a5c]/60">{t("user_menu.logout_modal.description")}</p>
+        <p className="textFont mt-2 text-sm text-[#2f5688]/80">{t("user_menu.logout_modal.description")}</p>
         <div className="mt-6 grid grid-cols-2 gap-3">
           <button
             type="button"
             onClick={onClose}
             autoFocus
-            className="titleFont cursor-pointer rounded-xl border border-[#1f3a5c]/20 py-3 font-semibold text-[#2b4d78] hover:bg-gray-100"
+            className="titleFont cursor-pointer rounded-xl border border-[#2f5688]/20 py-3 font-semibold text-[#2f5688] hover:bg-[#f5f6fa]"
           >
             {t("user_menu.logout_modal.cancel")}
           </button>
@@ -86,7 +86,7 @@ const UserMenu = () => {
   if (!user) {
     return (
       <Link to="/login" state={{ from: pathname }} className={boxClass} aria-label={t("user_menu.login_aria")}>
-        <User />
+        <User size={20} />
       </Link>
     )
   }
@@ -108,23 +108,23 @@ const UserMenu = () => {
             src={user.avatar}
             alt=""
             onError={() => setBrokenImage(user.avatar)}
-            className="h-[90%] w-[90%] rounded-full object-cover"
+            className="h-9 w-9 rounded-full object-cover"
           />
         ) : (
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#d3ad59] text-xs font-bold uppercase text-[#1f3a5c]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#d3ad59]/25 text-xs font-bold uppercase text-[#2f5688]">
             {initials || <User size={16} />}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 min-w-[220px] rounded-xl bg-white py-2 text-[#1f3a5c] shadow-lg">
-          <div className="border-b border-[#1f3a5c]/10 px-4 pb-2">
-            {fullName && <p className="text-sm font-semibold">{fullName}</p>}
-            <p className="break-all text-xs text-[#1f3a5c]/60">{user.email}</p>
+        <div className="absolute right-0 top-full mt-4 w-64 rounded-2xl border border-[#2f5688]/12 bg-white p-2 text-[#2f5688]">
+          <div className="mb-1 rounded-xl bg-[#f5f6fa] px-4 py-3">
+            {fullName && <p className="truncate text-sm font-bold">{fullName}</p>}
+            <p className="break-all text-xs text-[#2f5688]/80">{user.email}</p>
           </div>
-          <Link to="/profile" className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-gray-100">
-            <User size={16} />
+          <Link to="/profile" className="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium duration-150 hover:bg-[#2f5688]/6">
+            <User size={17} className="text-[#9a772b]" />
             {t("user_menu.my_profile")}
           </Link>
           <button
@@ -133,9 +133,9 @@ const UserMenu = () => {
               setOpen(false)
               setConfirmLogout(true)
             }}
-            className="flex w-full cursor-pointer items-center gap-2 px-4 py-2 text-sm hover:bg-gray-100"
+            className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium text-red-600 duration-150 hover:bg-red-50"
           >
-            <LogOut size={16} />
+            <LogOut size={17} />
             {t("user_menu.logout")}
           </button>
         </div>

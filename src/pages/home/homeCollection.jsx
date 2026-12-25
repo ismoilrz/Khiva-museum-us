@@ -1,105 +1,70 @@
 import { useEffect, useState } from "react"
-import Api from "../../api/api.service"
-// import i18n from "../../shared/i18/i18"
 import { useTranslation } from "react-i18next"
-
-// import pat from "../../assets/homecollection.jpg"
-import { ChevronRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { Link } from "react-router-dom"
+import Api from "../../api/api.service"
+import SectionHeader from "./sectionHeader"
+// import SectionHeader from "./SectionHeader"
 
 const HomeCollection = () => {
-    const [ data, setData ] = useState([])
-    const [ loading, setLoading ] = useState(true)
-    const [ error, setError ] = useState(null)
-    const { t, i18n } = useTranslation()
-    const currentLang = i18n.language || "uz"
+  const [data, setData] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
+  const { t, i18n } = useTranslation()
+  const lang = i18n.resolvedLanguage || i18n.language || "uz"
 
-    useEffect(() => {
-        const fetchData = async() => {
-            try {
-                const res = await Api.get("/collection")
-                setData(res.data.data || res.data)
-            } catch (err) {
-                if (err instanceof Error) {
-                    setError(err.message)
-                } else {
-                    setError(t("home_collection.error"))
-                }
-            } finally {
-                setLoading(false)
-            }
-        }
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await Api.get("/collection")
+        setData(res.data.data || res.data)
+      } catch {
+        setFailed(true)
+      } finally {
+        setLoading(false)
+      }
+    }
+    fetchData()
+  }, [])
 
-        fetchData()
-    }, [])
-
-    if (loading) return <p>{t("home_collection.loading")}</p>
-    if (error) return <p>{error}</p>
-
-    const items = data.slice(0, 3)
+  const items = data.slice(0, 4)
 
   return (
-    <section className=" py-25 max-lg:pt-10 bg-no-repeat bg-cover">
-        <div className="container">
-            <div className="flex flex-col items-center text-center">
-                <h1 className="text-5xl max-md:text-4xl max-sm:text-3xl max-md:max-w-[80%] font-semibold titleFont text-[#2b4d78]">{t("home_collection.title")}</h1>
-                <p className="text-lg max-w-[65%] max-md:max-w-[90%] max-sm:text-[16px] py-5 textFont">
-                    {t("home_collection.description")}
-                </p>
-            </div>
-            <div className="grid gap-5 grid-cols-3 max-lg:grid-cols-2 max-sm:grid-cols-1 mt-10">
-                {items[0] && (
-                    <Link to={`/collection/${items[0].slug}`} className="bg-white group h-[580px] pb-7 shadow-[2px_2px_10px_#0004] rounded-xl p-4">
-                        <img className="w-full h-1/2 rounded-lg" src={items[0].images?.[0]?.url} alt="Pick" />
-                        <div className="h-1/2 flex flex-col justify-between">
-                            <div>
+    <section className="bg-white py-24 max-sm:py-14">
+      <div className="container">
+        <SectionHeader title={t("home_collection.title")} description={t("home_collection.description")} />
 
-                            <h3 className="text-[26px] line-clamp-1 titleFont font-medium mt-4 mb-2">{items[0].title?.[currentLang]}</h3>
-                            <div className="text-justify textFont line-clamp-6"
-                                dangerouslySetInnerHTML={{ __html: items[0].description?.[currentLang]}}></div>
-                                </div>
-                                <div>
-                                    <button className="flex gap-2 items-center duration-200 bg-[#d3ad59] group-hover:bg-transparent rounded-full px-4 py-1.5 mt-3 border-2 border-[#d3ad59] text-[#000]">{t("home_collection.details")} <ChevronRight size={18} /></button>
-                                </div>
-                        </div>
-                    </Link>
-                )}
-                {items[1] && (
-                    <Link to={`/collection/${items[1].slug}`} className="bg-white group h-[580px] pb-7 shadow-[2px_2px_10px_#0004] rounded-xl p-4">
-                        <img className="w-full h-1/2 rounded-lg" src={items[1].images?.[0]?.url} alt="Pick" />
-                        <div className="h-1/2 flex flex-col justify-between">
-                            <div>
-
-                            <h3 className="text-[26px] line-clamp-1 titleFont font-medium mt-4 mb-2">{items[1].title?.[currentLang]}</h3>
-                            <div className="text-justify textFont line-clamp-6"
-                                dangerouslySetInnerHTML={{ __html: items[1].description?.[currentLang]}}></div>
-                                </div>
-                                <div>
-                                    <button className="flex gap-2 items-center duration-200 bg-[#d3ad59] group-hover:bg-transparent rounded-full px-4 py-1.5 mt-3 border-2 border-[#d3ad59] text-[#000]">{t("home_collection.details")} <ChevronRight size={18} /></button>
-                                </div>
-                        </div>
-                    </Link>
-                )}
-                {items[2] && (
-                    <Link to={`/collection/${items[2].slug}`} className="bg-white group h-[580px] pb-7 shadow-[2px_2px_10px_#0004] rounded-xl p-4">
-                        <img className="w-full h-1/2 rounded-lg" src={items[2].images?.[0]?.url} alt="Pick" />
-                        <div className="h-1/2 flex flex-col justify-between">
-                            <div>
-
-                            <h3 className="text-[26px] line-clamp-1 titleFont font-medium mt-4 mb-2">{items[2].title?.[currentLang]}</h3>
-                            <div className="text-justify textFont line-clamp-6"
-                                dangerouslySetInnerHTML={{ __html: items[2].description?.[currentLang]}}></div>
-                                </div>
-                                <div>
-                                    <button className="flex gap-2 items-center duration-200 bg-[#d3ad59] group-hover:bg-transparent rounded-full px-4 py-1.5 mt-3 border-2 border-[#d3ad59] text-[#000]">{t("home_collection.details")} <ChevronRight size={18} /></button>
-                                </div>
-                        </div>
-                    </Link>
-                )}
-
-                
-            </div>
-        </div>
+        {failed ? (
+          <p className="textFont text-[#0f2440]/60">{t("home_collection.error")}</p>
+        ) : (
+          <div className="grid grid-cols-2 gap-6 max-md:grid-cols-1">
+            {loading
+              ? [0, 1, 2, 3].map((i) => <div key={i} className="h-[400px] animate-pulse rounded-3xl bg-[#eef0f5] max-sm:h-[340px]" />)
+              : items.map((item, i) => (
+                  <Link
+                    key={item.slug}
+                    to={`/collection/${item.slug}`}
+                    className={`group relative flex h-[400px] flex-col justify-end overflow-hidden rounded-3xl bg-[#0f2440] p-9 text-white max-sm:h-[340px] max-sm:p-6 ${items.length % 2 && i === items.length - 1 ? "md:col-span-2" : ""}`}
+                  >
+                    <img className="absolute inset-0 h-full w-full object-cover duration-700 group-hover:scale-105" src={item.images?.[0]?.url} alt="" loading="lazy" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b1a30]/95 via-[#0b1a30]/45 to-transparent" />
+                    <div className="relative max-w-md">
+                      <h3 className="titleFont line-clamp-2 text-3xl font-bold max-sm:text-2xl">{item.title?.[lang]}</h3>
+                      <div className="textFont mt-3 line-clamp-2 text-[15px] leading-7 text-white/80" dangerouslySetInnerHTML={{ __html: item.description?.[lang] || "" }} />
+                      <span className="textFont mt-5 inline-flex items-center gap-2 rounded-full border border-white/60 px-5 py-2.5 text-sm font-semibold duration-300 group-hover:bg-white group-hover:text-[#0f2440]">
+                        {t("home_collection.details")}
+                        <ArrowRight size={16} />
+                      </span>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[150%] -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:translate-x-[300%] group-hover:transition-transform group-hover:duration-1000 motion-reduce:hidden"
+                    />
+                  </Link>
+                ))}
+          </div>
+        )}
+      </div>
     </section>
   )
 }

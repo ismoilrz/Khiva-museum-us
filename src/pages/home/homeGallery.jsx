@@ -1,99 +1,75 @@
 import { useEffect, useState } from "react"
-import Api from "../../api/api.service"
 import { useTranslation } from "react-i18next"
-import { ChevronRight } from "lucide-react"
-
+import { Eye } from "lucide-react"
 import Lightbox from "yet-another-react-lightbox"
 import "yet-another-react-lightbox/styles.css"
-import { Link } from "react-router-dom"
+import Api from "../../api/api.service"
+import SectionHeader from "./sectionHeader"
+// import SectionHeader from "./SectionHeader"
 
-const layout = [
-  "col-span-2 md:col-span-2",              
-  "col-span-1",                            
-  "col-span-1 md:row-span-2",              
-  "col-span-2 md:col-span-1",              
-  "col-span-2 md:col-span-2",             
-]
+const ROW = "flex h-[460px] gap-3 max-md:h-[360px] max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto"
+const SLIDE = "min-w-0 flex-1 rounded-2xl max-md:w-[72%] max-md:flex-none max-md:snap-center"
 
 const HomeGallery = () => {
   const { t } = useTranslation()
   const [data, setData] = useState([])
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-
-  const [isOpen, setIsOpen] = useState(false)
-  const [photoIndex, setPhotoIndex] = useState(0)
+  const [failed, setFailed] = useState(false)
+  const [index, setIndex] = useState(-1)
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const res = await Api.get("/gallery")
         setData(res.data.data || res.data)
-      } catch (err) {
-        setError(err instanceof Error ? err.message : t("home_gallery.error"))
+      } catch {
+        setFailed(true)
       } finally {
         setLoading(false)
       }
     }
-
     fetchData()
   }, [])
 
-  if (loading) return <p>{t("home_gallery.loading")}</p>
-  if (error) return <p>{error}</p>
-
-  const items = data.slice(0, 5)
-  const slides = items.map((item) => ({ src: item.url }))
-
-  const openLightbox = (index) => {
-    setPhotoIndex(index)
-    setIsOpen(true)
-  }
+  const items = data.slice(0, 6)
 
   return (
-    <section className="relative pt-0 pb-25">
+    <section className="bg-[#f5f6fa] py-24 max-sm:py-16">
       <div className="container">
-        <div className="flex w-full items-center justify-between pb-8 pt-10">
-          <div>
-            <span className="textFont text-xs uppercase tracking-[0.35em] text-[#b8913c]">{t("home_gallery.museum_label")}</span>
-            <h2 className="titleFont mt-2 text-5xl font-semibold text-[#2b4d78] max-md:text-4xl max-sm:text-3xl">
-              {t("home_gallery.title")}
-            </h2>
-            <span className="mt-3 flex items-center gap-3 text-[#d3ad59]">
-              <span className="h-px w-16 bg-[#d3ad59]" />
-              <span className="text-sm">❖</span>
-              <span className="h-px w-8 bg-[#d3ad59]/50" />
-            </span>
-          </div>
-          <Link to={'/galery'} className="textFont flex items-center gap-2 duration-200 hover:bg-[#2b4d78] rounded-full bg-[#d3ad59] px-4 py-2 text-lg text-white max-sm:px-3 max-sm:text-[14px]">
-            {t("home_gallery.details")} <ChevronRight size={18} />
-          </Link>
-        </div>
+        <SectionHeader
+          label={t("home_gallery.museum_label")}
+          title={t("home_gallery.title")}
+          to="/galery"
+          linkText={t("home_gallery.details")}
+        />
 
-        <div className="grid auto-rows-[160px] grid-cols-2 gap-4 sm:auto-rows-[200px] md:auto-rows-[240px] md:grid-cols-4">
-          {items.map((item, index) => (
-            <div
-              key={item.id || item._id || index}
-              onClick={() => openLightbox(index)}
-              className={`group relative cursor-pointer overflow-hidden rounded-xl shadow-[2px_2px_5px_#000] ${layout[index]}`}
-            >
-              <img
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
-                src={item.url}
-                alt="Image"
-              />
-              <div className="absolute inset-0 bg-transparent duration-300 group-hover:bg-[#0003]" />
-            </div>
-          ))}
-        </div>
+        {failed ? (
+          <p className="textFont text-[#0f2440]/60">{t("home_gallery.error")}</p>
+        ) : (
+          <div className={ROW}>
+            {loading
+              ? Array.from({ length: 6 }, (_, i) => <div key={i} className={`animate-pulse bg-[#e6e9f0] ${SLIDE}`} />)
+              : items.map((item, i) => (
+                  <button
+                    type="button"
+                    key={item.id || item._id || i}
+                    onClick={() => setIndex(i)}
+                    aria-label={`${t("home_gallery.title")} ${i + 1}`}
+                    className={`group relative cursor-pointer overflow-hidden transition-[flex-grow] duration-500 ease-out md:hover:grow-[4] md:focus-visible:grow-[4] motion-reduce:transition-none ${SLIDE}`}
+                  >
+                    <img className="absolute inset-0 h-full w-full object-cover" src={item.url} alt="" loading="lazy" />
+                    <span className="absolute inset-0 flex items-end justify-end pr-6 bg-[#0067c8]/20 pb-5 duration-300 group-hover:bg-[#0f2440]/0 group-focus-visible:bg-[#0f2440]/0">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white opacity-0 duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                        <Eye size={18} stroke="#d3ad59" />
+                      </span>
+                    </span>
+                  </button>
+                ))}
+          </div>
+        )}
       </div>
 
-      <Lightbox
-        open={isOpen}
-        close={() => setIsOpen(false)}
-        index={photoIndex}
-        slides={slides}
-      />
+      <Lightbox open={index >= 0} close={() => setIndex(-1)} index={index} slides={items.map((item) => ({ src: item.url }))} />
     </section>
   )
 }

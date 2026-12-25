@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { ChevronDown, Menu, Phone, RectangleGoggles, ShoppingBag, X } from "lucide-react"
+import { ChevronDown, Menu, Phone, RectangleGoggles, ShoppingBag, Ticket, X } from "lucide-react"
 import { Icon } from "@iconify/react"
 import { Link, NavLink, useLocation } from "react-router-dom"
 import { useTranslation } from "react-i18next"
@@ -19,12 +19,10 @@ const LANGUAGES = [
 const TOUR_PATH = "https://khiva360.nazzar.uz/"
 const SHOP_PATH = "https://khivamuseumshop.uz/main/home" 
 const SOCIALS = [
-  { name: "YouTube", icon: "akar-icons:youtube-fill", href: "#" },
-  { name: "Instagram", icon: "ant-design:instagram-outlined", href: "#" },
-  { name: "Email", icon: "carbon:email", href: "#" }, 
+  { name: "YouTube", icon: "akar-icons:youtube-fill", href: "https://www.youtube.com/@khivamuseum.2025" },
+  { name: "Instagram", icon: "ant-design:instagram-outlined", href: "https://www.instagram.com/khivamuseumuzb" },
+  { name: "Email", icon: "carbon:email", href: "mailto:info@khivamuseum.uz" }, 
 ]
-
-const SOLID_PATHS = ["/login", "/register", "/profile"]
 
 const externalProps = (href) => (href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})
 
@@ -52,17 +50,48 @@ const LanguageSwitcher = () => {
   )
 }
 
+const LanguageMenu = () => {
+  const { i18n } = useTranslation()
+  const current = (i18n.language || "uz").slice(0, 2)
+
+  return (
+    <div className="group relative max-sm:hidden">
+      <button type="button" className="flex h-11 cursor-pointer items-center gap-1 rounded-full px-3 text-[13px] font-bold uppercase text-[#0f2440] duration-200 hover:bg-[#0f2440]/6">
+        {current}
+        <ChevronDown size={14} className="duration-200 group-hover:rotate-180" />
+      </button>
+      <div className="invisible absolute right-0 top-full pt-3 opacity-0 duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+        <div className="flex w-32 flex-col gap-1 rounded-2xl border border-[#0f2440]/10 bg-white p-1.5">
+          {LANGUAGES.map(({ code, flag }) => (
+            <button
+              key={code}
+              type="button"
+              onClick={() => i18n.changeLanguage(code)}
+              aria-pressed={current === code}
+              className={`flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold uppercase text-[#0f2440] ${current === code ? "bg-[#d3ad59]/20" : "hover:bg-[#0f2440]/6"}`}
+            >
+              <img className="h-3 w-4 rounded-[2px] object-cover" src={flag} alt="" />
+              {code}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 const navClass = (active) =>
-  `relative flex items-center gap-1 whitespace-nowrap py-2 text-[15px] font-semibold duration-200 text-shadow-[1px_1px_6px_#0008] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:rounded-full after:bg-[#d3ad59] after:duration-300 hover:text-[#e8c97f] hover:after:w-full max-xl:text-[13px] ${
-    active ? "text-[#e8c97f] after:w-full" : "text-white after:w-0"
+  `flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium duration-300 2xl:px-4 ${
+    active ? "bg-white text-[#0f2440] ring-1 ring-[#0f2440]/8" : "text-[#0f2440]/60 hover:text-[#0f2440]"
   }`
+
+const iconButton = "flex h-11 w-11 items-center justify-center rounded-full text-[#0f2440] duration-200 hover:bg-[#0f2440]/6"
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const { t } = useTranslation()
   const { pathname } = useLocation()
-  const solid = SOLID_PATHS.includes(pathname.replace(/\/+$/, "").toLowerCase())
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50)
@@ -76,76 +105,28 @@ const Header = () => {
   useEffect(() => {
     if (!mobileOpen) return
     const onKey = (e) => e.key === "Escape" && setMobileOpen(false)
-    const desktop = window.matchMedia("(min-width: 1024px)")
-    const onResize = (e) => e.matches && setMobileOpen(false)
     const overflow = document.body.style.overflow
     document.body.style.overflow = "hidden"
     window.addEventListener("keydown", onKey)
-    desktop.addEventListener("change", onResize)
     return () => {
       document.body.style.overflow = overflow
       window.removeEventListener("keydown", onKey)
-      desktop.removeEventListener("change", onResize)
     }
   }, [mobileOpen])
 
   return (
     <header className="fixed left-0 top-0 z-50 w-full">
-      
-      <div
-        className={`overflow-hidden backdrop-blur-sm duration-300 max-sm:hidden ${solid ? "bg-[#1f3a5c]" : "bg-[#0b1f38]/60"} ${
-          isScrolled ? "invisible max-h-0 opacity-0" : "max-h-10 border-b border-white/10 opacity-100"
-        }`}
-      >
-        <div className="container flex h-10 items-center justify-between text-[13px] text-white/85">
-          <div className="flex items-center gap-6">
-            <Link to={TOUR_PATH} className="flex items-center gap-2 duration-200 hover:text-[#d3ad59]">
-              <RectangleGoggles size={18} className="text-[#d3ad59]" />
-              Khiva 360°
-            </Link>
-            <Link to={SHOP_PATH} className="duration-200 hover:text-[#d3ad59] max-md:hidden">
-              {t("museum_shop")}
-            </Link>
-          </div>
-
-          <div className="flex items-center gap-5">
-            <div className="flex items-center gap-3 max-md:hidden">
-              {SOCIALS.map(({ name, icon, href }) => (
-                <a key={name} href={href} aria-label={name} className="duration-200 hover:text-[#d3ad59]" {...externalProps(href)}>
-                  <Icon icon={icon} height="17" />
-                </a>
-              ))}
-            </div>
-            <a href="tel:+998556046343" className="flex items-center gap-1.5 duration-200 hover:text-[#d3ad59]">
-              <Phone size={15} className="text-[#d3ad59]" />
-              +998 55 604 63 43
-            </a>
-            <LanguageSwitcher />
-          </div>
-        </div>
-      </div>
-
-      <div
-        className={`duration-300 ${isScrolled ? "py-2 shadow-lg" : "py-4 max-sm:py-3"} ${
-          solid || isScrolled
-            ? "bg-[#1f3a5c]/95 shadow-lg backdrop-blur-md"
-            : "bg-gradient-to-b from-[#0b1f38]/70 to-transparent"
-        }`}
-      >
-        <div className="container flex items-center justify-between gap-3">
+      <div className={`container duration-500 ${isScrolled ? "pt-2" : "pt-5 max-sm:pt-3"}`}>
+        <div className="flex h-[72px] items-center justify-between gap-3 rounded-full border shadow-[2px_2px_16px_#0005] border-white/70 bg-white/85 pl-5 pr-3 ring-1 ring-[#0f2440]/6 backdrop-blur-xl max-sm:h-16 max-sm:pl-4 max-sm:pr-2">
           <Link to="/" className="flex shrink-0 items-center gap-2.5">
-            <img
-              className={`w-auto duration-300 max-sm:h-10 ${isScrolled ? "h-11" : "h-13"}`}
-              src={Logo}
-              alt="Khiva Museum"
-            />
-            <span className="titleFont flex flex-col leading-none text-white text-shadow-[1px_1px_6px_#0008]">
-              <span className="text-xl font-bold max-xl:text-lg">Khiva</span>
-              <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#d3ad59]">Museum</span>
+            <img className="h-11 w-auto max-sm:h-9" src={Logo} alt="Khiva Museum" />
+            <span className="titleFont flex flex-col leading-none text-[#0f2440]">
+              <span className="text-lg font-bold">Khiva</span>
+              <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#9a772b]">Museum</span>
             </span>
           </Link>
 
-          <nav className="flex items-center gap-7 max-xl:gap-4 max-lg:hidden">
+          <nav className="flex items-center gap-0.5 rounded-full/5 p-1 max-xl:hidden">
             {MenuData.map((item) => {
               if (!item.param) {
                 return (
@@ -163,8 +144,8 @@ const Header = () => {
                     <ChevronDown size={15} className="duration-200 group-hover:rotate-180 group-has-[:focus-visible]:rotate-180" />
                   </button>
 
-                  <div className="invisible absolute left-1/2 top-full -translate-x-1/2 translate-y-1 pt-3 opacity-0 duration-200 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                    <div className="flex min-w-[210px] flex-col gap-0.5 rounded-xl border-t-2 border-[#d3ad59] bg-white p-2 shadow-xl">
+                  <div className="invisible absolute left-1/2 top-[110%] -translate-x-1/2 translate-y-1 pt-4 opacity-0 duration-200 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                    <div className="flex min-w-[210px] flex-col gap-0.5 rounded-xl border border-[#0f2440]/10 bg-white p-2">
                       {item.param.map((sub) => (
                         <NavLink
                           key={sub.pId}
@@ -185,14 +166,18 @@ const Header = () => {
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5">
+            <Link to={TOUR_PATH} aria-label="Khiva 360°" title="Khiva 360°" className={`${iconButton} max-md:hidden`}>
+              <RectangleGoggles size={19} />
+            </Link>
+            <LanguageMenu />
             <Link
               to="/tickets"
-              className="flex h-10 items-center gap-2 rounded-full bg-[#d3ad59] px-5 text-sm font-semibold text-[#1f3a5c] shadow-md duration-300 hover:bg-white max-xl:px-3.5 max-sm:w-10 max-sm:justify-center max-sm:px-0"
+              className="flex h-11 items-center gap-2 rounded-full bg-[#0067c8] px-5 text-sm font-semibold text-white duration-300 hover:bg-[#d3ad59] hover:text-[#0f2440] max-sm:w-11 max-sm:justify-center max-sm:px-0"
               aria-label={t("buy_ticket")}
             >
               <span className="whitespace-nowrap max-sm:hidden">{t("buy_ticket")}</span>
-              <Icon height="20" icon="fluent:ticket-diagonal-28-regular" />
+              <Ticket size={18} />
             </Link>
             <UserMenu />
             <button
@@ -200,7 +185,7 @@ const Header = () => {
               onClick={() => setMobileOpen(true)}
               aria-label="Menyu"
               aria-expanded={mobileOpen}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-white/10 text-white lg:hidden"
+              className={`${iconButton} cursor-pointer border border-[#0f2440]/12 hidden max-xl:flex`}
             >
               <Menu size={20} />
             </button>
@@ -208,13 +193,13 @@ const Header = () => {
         </div>
       </div>
 
-      <div className={`fixed inset-0 lg:hidden ${mobileOpen ? "visible" : "invisible"} duration-300`}>
+      <div className={`fixed inset-0 ${mobileOpen ? "visible" : "invisible"} duration-300`}>
         <div
           onClick={() => setMobileOpen(false)}
           className={`absolute inset-0 bg-[#0b1f38]/70 duration-300 ${mobileOpen ? "opacity-100" : "opacity-0"}`}
         />
         <aside
-          className={`absolute right-0 top-0 flex h-dvh w-[82%] max-w-[340px] flex-col bg-[#1f3a5c] text-white shadow-2xl duration-300 ${
+          className={`absolute right-0 top-0 flex h-dvh w-[82%] max-w-[340px] flex-col bg-[#2f5688] text-white duration-300 ${
             mobileOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
@@ -239,7 +224,7 @@ const Header = () => {
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
                       `block rounded-lg px-3 py-2.5 text-[15px] font-medium ${
-                        isActive ? "bg-[#d3ad59] text-[#1f3a5c]" : "hover:bg-white/10"
+                        isActive ? "bg-[#d3ad59] text-[#2f5688]" : "hover:bg-white/10"
                       }`
                     }
                   >
